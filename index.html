@@ -106,30 +106,38 @@ box-shadow:0 12px 34px rgba(0,0,0,.28);transition:.25s}
 .src::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--n1),var(--n2))}
 .src span{display:block;font-size:11.5px;color:var(--dim);font-weight:700;margin-top:6px}
 .src:hover{transform:translateY(-5px);box-shadow:0 20px 48px color-mix(in srgb,var(--n1) 38%,transparent)}
-.note{color:var(--dim);font-size:13px;margin-top:24px;text-align:left;max-width:680px;margin-inline:auto}
-.note li{margin:6px 0}
 .team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .dev{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:24px;padding:16px 18px;
 background:linear-gradient(125deg,color-mix(in srgb,var(--a) 20%,transparent),transparent 58%),var(--card);
 animation:popIn .62s cubic-bezier(.2,.8,.2,1.25) backwards;
 transition:transform .32s cubic-bezier(.2,.8,.2,1.3),box-shadow .32s,border-color .32s}
 .dev::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--a),var(--b),var(--c),transparent)}
-.dev:hover{transform:translateY(-7px) scale(1.018);border-color:var(--a);box-shadow:0 26px 60px color-mix(in srgb,var(--a) 38%,transparent)}
+.dev:hover{transform:translateY(-4px) scale(1.01);border-color:var(--a);box-shadow:0 26px 60px color-mix(in srgb,var(--a) 38%,transparent)}
 .dev:nth-child(1){animation-delay:.04s}.dev:nth-child(2){animation-delay:.10s}.dev:nth-child(3){animation-delay:.16s}
 .dev:nth-child(4){animation-delay:.22s}.dev:nth-child(5){animation-delay:.28s}.dev:nth-child(6){animation-delay:.34s}
 .dev:nth-child(7){animation-delay:.40s}.dev:nth-child(8){animation-delay:.46s}.dev:nth-child(9){animation-delay:.52s}
+:root{--sprite:url(data:image/webp;base64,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)}
+.av1{--pos:0% 0%}
+.av2{--pos:50% 0%}
+.av3{--pos:100% 0%}
+.av4{--pos:0% 50%}
+.av5{--pos:50% 50%}
+.av6{--pos:100% 50%}
+.av7{--pos:0% 100%}
+.av8{--pos:50% 100%}
+.av9{--pos:100% 100%}
 .av{position:relative;width:64px;height:64px;flex:none;border-radius:50%;padding:3px;
 background:conic-gradient(from 210deg,var(--a),var(--b),var(--c),var(--a));
 animation:bloom 3.4s ease-in-out infinite}
 .av::before{content:attr(data-fallback);position:absolute;inset:3px;border-radius:50%;display:grid;place-items:center;
 font-size:25px;font-weight:900;color:#0b0d1a;background:linear-gradient(140deg,var(--a),var(--b));z-index:0}
 .av::after{content:"";position:absolute;inset:3px;border-radius:50%;z-index:1;
-background-image:var(--img);background-size:cover;background-position:center;
+background-image:var(--sprite);background-size:300% 300%;background-position:var(--pos,0% 0%);
 box-shadow:inset 0 0 0 2px rgba(255,255,255,.24)}
-.dev:hover .av{animation:jelly .78s cubic-bezier(.22,.7,.24,1.25),bloom 3.4s ease-in-out infinite}
-@keyframes popIn{0%{transform:scale(.62) translateY(14px)}62%{transform:scale(1.06) translateY(-3px)}100%{transform:scale(1) translateY(0)}}
-@keyframes jelly{0%{transform:scale(1,1)}22%{transform:scale(1.26,.74)}42%{transform:scale(.83,1.2)}60%{transform:scale(1.11,.91)}78%{transform:scale(.96,1.06)}100%{transform:scale(1,1)}}
-@keyframes bloom{0%,100%{box-shadow:0 10px 28px color-mix(in srgb,var(--a) 45%,transparent),0 0 0 0 color-mix(in srgb,var(--b) 30%,transparent)}50%{box-shadow:0 14px 36px color-mix(in srgb,var(--a) 68%,transparent),0 0 20px 4px color-mix(in srgb,var(--b) 36%,transparent)}}
+.dev:hover .av{animation:jelly .6s cubic-bezier(.22,.7,.24,1.25),bloom 3.4s ease-in-out infinite}
+@keyframes popIn{0%{transform:scale(.9) translateY(6px)}60%{transform:scale(1.02) translateY(-1px)}100%{transform:scale(1) translateY(0)}}
+@keyframes jelly{0%{transform:scale(1,1)}25%{transform:scale(1.07,.95)}50%{transform:scale(.97,1.03)}75%{transform:scale(1.02,.99)}100%{transform:scale(1,1)}}
+@keyframes bloom{0%,100%{box-shadow:0 10px 28px color-mix(in srgb,var(--a) 45%,transparent),0 0 0 0 color-mix(in srgb,var(--b) 30%,transparent)}50%{box-shadow:0 12px 30px color-mix(in srgb,var(--a) 55%,transparent),0 0 12px 2px color-mix(in srgb,var(--b) 26%,transparent)}}
 .dev .no{font-size:11px;letter-spacing:2px;font-weight:900;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
 .dev .nm{font-size:18px;font-weight:900;background:linear-gradient(90deg,#fff 20%,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
 .dev .rl{margin-left:auto;font-size:11.5px;font-weight:900;padding:5px 12px;border-radius:999px;color:#fff;background:linear-gradient(100deg,var(--a),var(--b));box-shadow:0 6px 18px color-mix(in srgb,var(--a) 45%,transparent);white-space:nowrap}
@@ -299,14 +307,6 @@ Spawnpoint Launcher</div>
 </div>
 </div>
 
-<ul class="note">
-<li>A 组点了浏览器底部出下载条；若出现错误页，换 ② / ③ / 原链，或去发行页「资产」里点同名 zip。</li>
-<li>网盘分享记得设成<b style="color:#fff">公开 / 永久有效</b>；里面躺的必须是最后那版真包（关于回来了、地址写死那版）。</li>
-<li>发行页里两个「源代码」是 GitHub 自动附的代码包，<b style="color:#fff">不是程序，别点那俩</b>。</li>
-<li>解压后请<b style="color:#fff">把整个文件夹留在一起</b>，别单独把 exe 拖到桌面。</li>
-<li>暂无代码签名，Windows 若拦截：点「更多信息」→「仍要运行」。</li>
-<li>这里下载的是客户端本体；游戏版本与模组在客户端里再选、再装。</li>
-</ul>
 </div>
 </section>
 
@@ -314,15 +314,15 @@ Spawnpoint Launcher</div>
 <div class="kicker">DEVELOPMENT TEAM / 开发团队</div><h2>写它的人</h2>
 <p class="lead">以下 9 位均为 Spawnpoint Launcher 的开发者，排名不分先后。鼠标碰一下，头像会 Q 弹一下。</p>
 <div class="team">
-<div class="dev" style="--a:#7c5cff;--b:#22d3ee;--c:#a78bfa"><div class="av" data-fallback="深" style="--img:url(01.jpg)"></div><div><div class="no">01</div><div class="nm">深林</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#ff5ea8;--b:#ffb45e;--c:#fb7185"><div class="av" data-fallback="灰" style="--img:url(02.jpg)"></div><div><div class="no">02</div><div class="nm">灰煜</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#4ade80;--b:#22d3ee;--c:#38bdf8"><div class="av" data-fallback="方" style="--img:url(03.jpg)"></div><div><div class="no">03</div><div class="nm">方块匠</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#38bdf8;--b:#7c5cff;--c:#818cf8"><div class="av" data-fallback="像" style="--img:url(04.jpg)"></div><div><div class="no">04</div><div class="nm">像素手</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#fb7185;--b:#a78bfa;--c:#f472b6"><div class="av" data-fallback="N" style="--img:url(05.jpg)"></div><div><div class="no">05</div><div class="nm">Nexa</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#ffb45e;--b:#ff5ea8;--c:#fbbf24"><div class="av" data-fallback="K" style="--img:url(06.jpg)"></div><div><div class="no">06</div><div class="nm">Kairo</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#22d3ee;--b:#4ade80;--c:#67e8f9"><div class="av" data-fallback="L" style="--img:url(07.jpg)"></div><div><div class="no">07</div><div class="nm">Lumen</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#a78bfa;--b:#38bdf8;--c:#c084fc"><div class="av" data-fallback="B" style="--img:url(08.jpg)"></div><div><div class="no">08</div><div class="nm">ByteCraft</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#f472b6;--b:#fbbf24;--c:#ff5ea8"><div class="av" data-fallback="NM" style="--img:url(09.jpg)"></div><div><div class="no">09</div><div class="nm">NexMineLumina</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#7c5cff;--b:#22d3ee;--c:#a78bfa"><div class="av av1" data-fallback="深"></div><div><div class="no">01</div><div class="nm">深林</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#ff5ea8;--b:#ffb45e;--c:#fb7185"><div class="av av2" data-fallback="灰"></div><div><div class="no">02</div><div class="nm">灰煜</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#4ade80;--b:#22d3ee;--c:#38bdf8"><div class="av av3" data-fallback="方"></div><div><div class="no">03</div><div class="nm">方块匠</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#38bdf8;--b:#7c5cff;--c:#818cf8"><div class="av av4" data-fallback="像"></div><div><div class="no">04</div><div class="nm">像素手</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#fb7185;--b:#a78bfa;--c:#f472b6"><div class="av av5" data-fallback="N"></div><div><div class="no">05</div><div class="nm">Nexa</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#ffb45e;--b:#ff5ea8;--c:#fbbf24"><div class="av av6" data-fallback="K"></div><div><div class="no">06</div><div class="nm">Kairo</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#22d3ee;--b:#4ade80;--c:#67e8f9"><div class="av av7" data-fallback="L"></div><div><div class="no">07</div><div class="nm">Lumen</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#a78bfa;--b:#38bdf8;--c:#c084fc"><div class="av av8" data-fallback="B"></div><div><div class="no">08</div><div class="nm">ByteCraft</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#f472b6;--b:#fbbf24;--c:#ff5ea8"><div class="av av9" data-fallback="NM"></div><div><div class="no">09</div><div class="nm">NexMineLumina</div></div><span class="rl">开发者</span></div>
 </div>
 </section>
 
