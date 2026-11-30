@@ -5,99 +5,131 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spawnpoint Launcher · 官方主页</title>
 <style>
-:root{--p:#7c5cff;--c:#22d3ee;--k:#ff5ea8;--g:#ffb45e;--gr:#4ade80;--ink:#f6f3ff;--dim:#c2c8de;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.16)}
+:root{--p:#7c5cff;--c:#22d3ee;--k:#ff5ea8;--g:#ffb45e;--gr:#4ade80;--ink:#f8f6ff;--dim:#c4cbe2;--card:rgba(255,255,255,.065);--line:rgba(255,255,255,.16)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-[id]{scroll-margin-top:84px}
+[id]{scroll-margin-top:86px}
 body{margin:0;font-family:system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);line-height:1.75;
-background:radial-gradient(900px 620px at 8% 0%,#3a2a7a,transparent 62%),radial-gradient(820px 620px at 96% 8%,#0d5a72,transparent 62%),radial-gradient(900px 720px at 50% 100%,#6a1f52,transparent 62%),#0b0d1a;
-background-repeat:no-repeat}
+background:
+linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px) 0 0/46px 46px,
+linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px) 0 0/46px 46px,
+radial-gradient(950px 640px at 6% -6%,rgba(124,92,255,.42),transparent 62%),
+radial-gradient(860px 640px at 98% 4%,rgba(34,211,238,.30),transparent 62%),
+radial-gradient(900px 700px at 50% 104%,rgba(255,94,168,.28),transparent 62%),
+radial-gradient(600px 500px at 78% 62%,rgba(255,180,94,.16),transparent 66%),
+#080a17;
+background-attachment:fixed}
 .wrap{max-width:1180px;margin:auto;padding:0 24px}
-nav{position:sticky;top:0;z-index:50;background:rgba(11,13,26,.94);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:16px;height:66px;flex-wrap:wrap}
+nav{position:sticky;top:0;z-index:50;background:rgba(9,11,24,.9);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--c),var(--p),var(--k),var(--g),var(--gr),var(--c));background-size:200% 100%;animation:slide 9s linear infinite;opacity:.9}
+@keyframes slide{to{background-position:200% 0}}
+nav .wrap{display:flex;align-items:center;gap:16px;height:68px;flex-wrap:wrap}
 .brand{font-weight:900;font-size:18px;letter-spacing:.4px;display:flex;align-items:center;gap:10px;margin-right:auto}
-.brand .logo{width:34px;height:34px;display:block}
-nav a{color:var(--dim);text-decoration:none;font-size:13.5px;font-weight:600}
-nav a:hover{color:#fff;text-shadow:0 0 14px var(--c)}
-.hero{padding:90px 0 66px;display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:center}
-.hero-logo{width:64px;height:64px;display:block;margin-bottom:14px}
-.hero h1{font-size:clamp(42px,7vw,80px);line-height:1.05;margin:18px 0 12px;font-weight:900;letter-spacing:-2px;background:linear-gradient(100deg,#fff,var(--c) 35%,var(--p) 62%,var(--k));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .en{font-size:clamp(16px,2.2vw,24px);font-weight:800;letter-spacing:5px;color:var(--c)}
+.brand .logo{width:34px;height:34px;display:block;filter:drop-shadow(0 0 10px rgba(34,211,238,.6))}
+nav a{color:var(--dim);text-decoration:none;font-size:13.5px;font-weight:700;transition:.2s}
+nav a:hover{color:#fff;text-shadow:0 0 16px var(--c)}
+.hero{padding:96px 0 70px;display:grid;grid-template-columns:1.15fr .85fr;gap:54px;align-items:center}
+.hero-logo{width:68px;height:68px;display:block;margin-bottom:16px;filter:drop-shadow(0 0 22px rgba(124,92,255,.65))}
+.hero h1{font-size:clamp(44px,7.2vw,86px);line-height:1.03;margin:18px 0 14px;font-weight:900;letter-spacing:-2.5px;
+background:linear-gradient(100deg,#fff 5%,var(--c) 30%,var(--p) 55%,var(--k) 78%,var(--g));
+-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(124,92,255,.35))}
+.hero .en{font-size:clamp(16px,2.2vw,24px);font-weight:900;letter-spacing:6px;color:var(--c);text-shadow:0 0 20px rgba(34,211,238,.5)}
 .hero p{color:var(--dim);font-size:17px;max-width:580px;margin:0}
-.badges{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 28px}
-.badge{border:1px solid var(--line);background:var(--card);padding:7px 15px;border-radius:999px;font-size:13px;font-weight:700}
-.badge.hot{background:linear-gradient(90deg,var(--g),var(--k));color:#14101f;border:0}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 30px}
+.badge{border:1px solid var(--line);background:var(--card);padding:7px 16px;border-radius:999px;font-size:13px;font-weight:800}
+.badge.hot{background:linear-gradient(90deg,var(--g),var(--k));color:#17101f;border:0;box-shadow:0 8px 28px rgba(255,94,168,.35)}
+.badge.b2{border-color:rgba(34,211,238,.5);color:#bff4ff}
+.badge.b3{border-color:rgba(124,92,255,.55);color:#ded4ff}
 .btns{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;text-decoration:none;font-weight:900;font-size:16px;padding:16px 30px;border-radius:16px}
-.btn.main{background:linear-gradient(100deg,var(--p),var(--k));color:#fff;box-shadow:0 14px 40px rgba(124,92,255,.45)}
+.btn{display:inline-block;text-decoration:none;font-weight:900;font-size:16px;padding:16px 30px;border-radius:16px;transition:.25s}
+.btn.main{background:linear-gradient(100deg,#22d3ee,#7c5cff 45%,#ff5ea8 82%,#ffb45e);color:#fff;box-shadow:0 16px 46px rgba(124,92,255,.5),0 0 0 1px rgba(255,255,255,.18) inset}
 .btn.ghost{border:1px solid var(--line);background:var(--card);color:#fff}
-.btn:hover{transform:translateY(-3px)}
-.mock{border-radius:24px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(124,92,255,.22),rgba(34,211,238,.08));padding:18px;box-shadow:0 30px 90px rgba(0,0,0,.5)}
-.mock .bar{display:flex;gap:7px;margin-bottom:14px}.mock .bar i{width:11px;height:11px;border-radius:50%;display:block}
-.mock .row{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:8px 0;font-size:13px}
-.mock .mlogo{width:26px;height:26px;flex:none}
-.mock .pill{margin-left:auto;font-size:11px;padding:3px 9px;border-radius:999px;background:var(--gr);color:#06210f;font-weight:800}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:0 0 76px}
-.stat{text-align:center;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:20px 10px}
-.stat b{display:block;font-size:30px;font-weight:900;background:linear-gradient(90deg,var(--c),var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn:hover{transform:translateY(-4px) scale(1.02)}
+.mock{position:relative;border-radius:26px;padding:20px;border:1px solid transparent;
+background:linear-gradient(160deg,rgba(20,18,42,.92),rgba(12,20,38,.92)) padding-box,
+linear-gradient(140deg,var(--c),var(--p) 45%,var(--k) 80%,var(--g)) border-box;
+box-shadow:0 34px 100px rgba(0,0,0,.6),0 0 60px rgba(124,92,255,.28)}
+.mock .bar{display:flex;gap:7px;margin-bottom:16px}.mock .bar i{width:11px;height:11px;border-radius:50%;display:block}
+.mock .row{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:13px;padding:11px 13px;margin:9px 0;font-size:13px}
+.mock .mlogo{width:26px;height:26px;flex:none;filter:drop-shadow(0 0 8px rgba(34,211,238,.6))}
+.mock .pill{margin-left:auto;font-size:11px;padding:3px 10px;border-radius:999px;background:linear-gradient(90deg,var(--gr),var(--c));color:#06210f;font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:0 0 80px}
+.stat{position:relative;overflow:hidden;text-align:center;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:22px 10px}
+.stat::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--s1),var(--s2))}
+.stat b{display:block;font-size:31px;font-weight:900;background:linear-gradient(90deg,var(--s1),var(--s2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{font-size:12px;color:var(--dim)}
-section{margin:0 0 70px}
-.kicker{font-size:12px;letter-spacing:4px;font-weight:800;color:var(--c);text-transform:uppercase}
-h2{font-size:clamp(27px,3.8vw,44px);margin:8px 0 10px;font-weight:900;letter-spacing:-1px}
+section{margin:0 0 74px}
+.kicker{font-size:12px;letter-spacing:4px;font-weight:900;color:var(--c);text-transform:uppercase;text-shadow:0 0 18px rgba(34,211,238,.4)}
+h2{font-size:clamp(28px,3.9vw,46px);margin:8px 0 10px;font-weight:900;letter-spacing:-1px}
 .lead{color:var(--dim);max-width:760px;margin:0 0 28px;font-size:15px}
-.toc{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 28px}
-.toc a{font-size:13px;font-weight:700;text-decoration:none;color:var(--dim);border:1px solid var(--line);background:var(--card);padding:8px 15px;border-radius:999px}
-.toc a:hover{color:#fff;border-color:var(--c)}
-.group{margin:0 0 28px}
-.group>h3{font-size:19px;font-weight:900;margin:0 0 14px;display:flex;align-items:center;gap:10px}
-.group>h3::before{content:"";width:5px;height:20px;border-radius:4px;background:linear-gradient(var(--c),var(--p))}
+.toc{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 30px}
+.toc a{font-size:13px;font-weight:800;text-decoration:none;color:var(--dim);border:1px solid var(--line);background:var(--card);padding:8px 16px;border-radius:999px;transition:.2s}
+.toc a:hover{color:#fff;border-color:var(--c);background:rgba(34,211,238,.14);box-shadow:0 8px 24px rgba(34,211,238,.2)}
+.group{margin:0 0 30px}
+.group>h3{font-size:19px;font-weight:900;margin:0 0 15px;display:flex;align-items:center;gap:11px}
+.group>h3::before{content:"";width:6px;height:22px;border-radius:5px;background:linear-gradient(var(--c),var(--p),var(--k));box-shadow:0 0 18px rgba(124,92,255,.6)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:22px}
-.card:hover{border-color:var(--a,var(--p));box-shadow:0 18px 46px rgba(0,0,0,.4)}
-.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px;margin-bottom:14px;background:linear-gradient(135deg,var(--a,var(--p)),transparent);border:1px solid var(--line)}
-.card h4{font-size:16px;margin:0 0 6px;font-weight:800}.card p{color:var(--dim);font-size:13.5px;margin:0}
-.feature{border:1px solid var(--line);border-radius:28px;padding:38px;background:linear-gradient(120deg,rgba(124,92,255,.16),rgba(255,94,168,.10))}
-.feature h2{font-size:clamp(25px,3.4vw,38px)}
+.card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;padding:22px;
+background:radial-gradient(340px 180px at 0 0,color-mix(in srgb,var(--a,var(--p)) 22%,transparent),transparent 70%),var(--card)}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--a,var(--p)),transparent)}
+.card:hover{border-color:var(--a,var(--p));box-shadow:0 20px 52px color-mix(in srgb,var(--a,var(--p)) 28%,transparent);transform:translateY(-5px)}
+.card{transition:.28s}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px;margin-bottom:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--a,var(--p)) 55%,transparent),transparent);border:1px solid var(--line)}
+.card h4{font-size:16px;margin:0 0 6px;font-weight:900}.card p{color:var(--dim);font-size:13.5px;margin:0}
+.feature{position:relative;overflow:hidden;border:1px solid transparent;border-radius:28px;padding:40px;
+background:linear-gradient(120deg,rgba(124,92,255,.2),rgba(255,94,168,.13),rgba(34,211,238,.1)) padding-box,
+linear-gradient(120deg,var(--p),var(--k),var(--c)) border-box;
+box-shadow:0 24px 70px rgba(124,92,255,.2)}
+.feature h2{font-size:clamp(25px,3.5vw,40px);background:linear-gradient(90deg,#fff,var(--c),var(--k));-webkit-background-clip:text;background-clip:text;color:transparent}
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}
-.chip{font-size:13px;font-weight:700;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+.chip{font-size:13px;font-weight:800;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);transition:.2s}
+.chip:nth-child(3n+1){border-color:rgba(34,211,238,.45);color:#c8f6ff}
+.chip:nth-child(3n+2){border-color:rgba(255,94,168,.45);color:#ffd6ec}
+.chip:nth-child(3n){border-color:rgba(255,180,94,.45);color:#ffe6c2}
 .env{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
 .env div{display:flex;gap:16px;padding:12px 20px;border-bottom:1px solid var(--line);font-size:14px}
 .env div:last-child{border-bottom:0}
-.env span:first-child{width:170px;flex:none;color:var(--dim)}
+.env span:first-child{width:170px;flex:none;color:var(--c);font-weight:800}
 .env span:last-child{color:#fff;font-weight:700;word-break:break-all}
-.dl{border:1px solid var(--line);border-radius:30px;padding:44px;text-align:center;background:radial-gradient(700px 300px at 50% 0%,rgba(255,180,94,.22),transparent 70%),var(--card)}
+.dl{position:relative;overflow:hidden;border:1px solid transparent;border-radius:32px;padding:46px;text-align:center;
+background:radial-gradient(760px 320px at 50% -10%,rgba(255,180,94,.28),transparent 70%),linear-gradient(160deg,rgba(124,92,255,.14),rgba(34,211,238,.08)) padding-box,
+linear-gradient(140deg,var(--g),var(--k),var(--p),var(--c)) border-box;
+box-shadow:0 30px 90px rgba(124,92,255,.28)}
 .dl .btn{font-size:20px;padding:20px 44px}
 .dl .subbtn{font-size:14px;padding:13px 24px;margin:8px 6px 0}
-.srcgroup{max-width:720px;margin:26px auto 0;padding-top:22px;border-top:1px dashed var(--line);text-align:left}
+.srcgroup{max-width:740px;margin:28px auto 0;padding-top:24px;border-top:1px dashed rgba(255,255,255,.22);text-align:left}
 .srcgroup .st{font-size:14px;font-weight:900;color:#fff;letter-spacing:.5px;margin-bottom:6px}
-.srcgroup .sd{font-size:12.5px;color:var(--dim);margin:0 0 14px}
-.srcs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.src{display:block;text-decoration:none;color:#fff;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px 18px;font-weight:900;font-size:15px}
-.src span{display:block;font-size:11.5px;color:var(--dim);font-weight:600;margin-top:5px}
-.src:hover{border-color:var(--c);box-shadow:0 12px 30px rgba(0,0,0,.35)}
-.src.wait{opacity:.72}
-.note{color:var(--dim);font-size:13px;margin-top:22px;text-align:left;max-width:660px;margin-inline:auto}
+.srcgroup .sd{font-size:12.5px;color:var(--dim);margin:0 0 15px}
+.srcs{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.src{position:relative;overflow:hidden;display:block;text-decoration:none;color:#fff;border:1px solid transparent;border-radius:18px;padding:18px 18px 16px;font-weight:900;font-size:15px;
+background:linear-gradient(150deg,color-mix(in srgb,var(--n1) 22%,transparent),transparent 70%),var(--card) padding-box,
+linear-gradient(140deg,var(--n1),var(--n2)) border-box;
+box-shadow:0 12px 34px rgba(0,0,0,.28);transition:.25s}
+.src::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--n1),var(--n2))}
+.src span{display:block;font-size:11.5px;color:var(--dim);font-weight:700;margin-top:6px}
+.src:hover{transform:translateY(-5px);box-shadow:0 20px 48px color-mix(in srgb,var(--n1) 38%,transparent)}
+.note{color:var(--dim);font-size:13px;margin-top:24px;text-align:left;max-width:680px;margin-inline:auto}
 .note li{margin:6px 0}
 .team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.dev{display:flex;align-items:center;gap:15px;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px 18px}
-.dev:hover{border-color:var(--a)}
-.av{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:21px;font-weight:900;color:#0b0d1a;background:linear-gradient(135deg,var(--a),var(--b))}
-.dev .no{font-size:11px;letter-spacing:2px;color:var(--dim);font-weight:800}
+.dev{display:flex;align-items:center;gap:15px;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px 18px;transition:.25s}
+.dev:hover{transform:translateY(-5px);border-color:var(--a);box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.av{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:21px;font-weight:900;color:#0b0d1a;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 8px 24px color-mix(in srgb,var(--a) 45%,transparent)}
+.dev .no{font-size:11px;letter-spacing:2px;color:var(--dim);font-weight:900}
 .dev .nm{font-size:17px;font-weight:900}
-.dev .rl{margin-left:auto;font-size:12px;color:var(--c);font-weight:700}
+.dev .rl{margin-left:auto;font-size:12px;color:var(--c);font-weight:800}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
 .step{border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--card)}
-.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:block;font-size:28px;font-weight:900;color:var(--c);margin-bottom:8px}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:block;font-size:30px;font-weight:900;background:linear-gradient(90deg,var(--c),var(--k));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
 .step h3{margin:0 0 6px;font-size:16px}.step p{color:var(--dim);font-size:13.5px;margin:0}
-.faq{border:1px solid var(--line);border-radius:18px;padding:16px 22px;background:var(--card);margin:10px 0}
+.faq{border:1px solid var(--line);border-left:4px solid var(--g);border-radius:18px;padding:16px 22px;background:var(--card);margin:10px 0}
 .faq b{color:var(--g);font-size:15px}.faq p{margin:6px 0 0;color:var(--dim);font-size:13.5px}
-.legal{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:18px;padding:24px 28px;background:var(--card)}
-.legal h3{font-size:17px;margin:0 0 10px;font-weight:900}
+.legal{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:18px;padding:24px 28px;background:linear-gradient(120deg,rgba(34,211,238,.08),var(--card))}
+.legal h3{font-size:17px;margin:0 0 10px;font-weight:900;color:#fff}
 .legal p{color:var(--dim);font-size:13.5px;margin:8px 0}
 .legal ul{color:var(--dim);font-size:13.5px;padding-left:20px;margin:8px 0}
 .legal strong{color:#fff}
 footer{border-top:1px solid var(--line);padding:30px 0 56px;color:var(--dim);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:60px}.grid{grid-template-columns:repeat(2,1fr)}.team{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.srcs{grid-template-columns:repeat(2,1fr)}.env span:first-child{width:120px}}
-@media(max-width:560px){.grid,.team,.srcs{grid-template-columns:1fr}nav a{display:none}.env div{flex-direction:column;gap:2px}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:64px}.grid{grid-template-columns:repeat(2,1fr)}.team{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.srcs{grid-template-columns:repeat(2,1fr)}.env span:first-child{width:120px}}
+@media(max-width:560px){.grid,.team,.srcs{grid-template-columns:1fr}nav a{display:none}.env div{flex-direction:column;gap:2px}.dl{padding:32px 20px}}
 </style>
 </head>
 <body>
@@ -106,7 +138,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 56px;color:var(--dim);fon
 <div class="brand">
 <svg class="logo" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-label="Spawnpoint Launcher">
 <g stroke="#22d3ee" stroke-width="1.7"><path d="M6 15V9a3 3 0 0 1 3-3h6M33 6h6a3 3 0 0 1 3 3v6M42 33v6a3 3 0 0 1-3 3h-6M15 42H9a3 3 0 0 1-3-3v-6"/><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
-<g stroke="#ff5ea8" stroke-width="1.1" opacity=".5" transform="translate(1.5 1.5)"><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
+<g stroke="#ff5ea8" stroke-width="1.1" opacity=".55" transform="translate(1.5 1.5)"><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
 </svg>
 Spawnpoint Launcher</div>
 <a href="#feat">全部功能</a><a href="#check">模组体检</a><a href="#about">环境信息</a><a href="#dl">下载</a><a href="#team">开发团队</a><a href="#faq">常见问题</a><a href="#legal">法律声明</a>
@@ -117,16 +149,15 @@ Spawnpoint Launcher</div>
 <div>
 <svg class="hero-logo" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <g stroke="#22d3ee" stroke-width="1.5"><path d="M6 15V9a3 3 0 0 1 3-3h6M33 6h6a3 3 0 0 1 3 3v6M42 33v6a3 3 0 0 1-3 3h-6M15 42H9a3 3 0 0 1-3-3v-6"/><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
-<g stroke="#ff5ea8" stroke-width="1" opacity=".5" transform="translate(1.6 1.6)"><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
+<g stroke="#ff5ea8" stroke-width="1" opacity=".55" transform="translate(1.6 1.6)"><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
 </svg>
 <div class="en">SPAWNPOINT LAUNCHER</div>
 <h1>Spawnpoint<br>Launcher</h1>
 <p>给 Minecraft 玩家做的桌面客户端。界面好看，实例和模组摆得清清楚楚，还自带一套「已装模组体检」——装崩了不用自己翻文件夹，扫一遍就知道哪儿出问题。完全免费，没有赞助门槛。</p>
 <div class="badges">
 <span class="badge hot">完全免费 · 无赞助门槛</span>
-<span class="badge">内测 v0.1.0-beta.1</span>
-<span class="badge">Pre-release</span>
-<span class="badge">Windows 64 位</span>
+<span class="badge b2">内测 v0.1.0-beta.1</span>
+<span class="badge b3">Pre-release · Windows 64 位</span>
 <span class="badge">免装 JDK</span>
 </div>
 <div class="btns"><a class="btn main" href="#dl">⬇ 下载 Windows 版</a><a class="btn ghost" href="#feat">先看全部功能 →</a></div>
@@ -136,9 +167,9 @@ Spawnpoint Launcher</div>
 <div class="row">
 <svg class="mlogo" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <g stroke="#22d3ee" stroke-width="1.9"><path d="M6 15V9a3 3 0 0 1 3-3h6M33 6h6a3 3 0 0 1 3 3v6M42 33v6a3 3 0 0 1-3 3h-6M15 42H9a3 3 0 0 1-3-3v-6"/><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
-<g stroke="#ff5ea8" stroke-width="1.2" opacity=".5" transform="translate(1.4 1.4)"><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
+<g stroke="#ff5ea8" stroke-width="1.2" opacity=".55" transform="translate(1.4 1.4)"><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
 </svg>
-<div>Spawnpoint Launcher<br><small style="color:#c2c8de">实例 · 1.21.1</small></div><span class="pill">就绪</span></div>
+<div>Spawnpoint Launcher<br><small style="color:#c4cbe2">实例 · 1.21.1</small></div><span class="pill">就绪</span></div>
 <div class="row"><span>🎨</span><div>彩色玻璃界面 / 动态壁纸</div></div>
 <div class="row"><span>🧩</span><div>已装模组体检</div><span class="pill">通过</span></div>
 <div class="row"><span>🔄</span><div>更新推送</div><span class="pill">最新</span></div>
@@ -147,11 +178,11 @@ Spawnpoint Launcher</div>
 </div>
 
 <div class="stats">
-<div class="stat"><b>9</b><span>位开发者</span></div>
-<div class="stat"><b>5</b><span>大功能模块</span></div>
-<div class="stat"><b>20+</b><span>项可见功能</span></div>
-<div class="stat"><b>0</b><span>元 · 无门槛</span></div>
-<div class="stat"><b>1</b><span>个 zip 直接用</span></div>
+<div class="stat" style="--s1:#22d3ee;--s2:#7c5cff"><b>9</b><span>位开发者</span></div>
+<div class="stat" style="--s1:#ff5ea8;--s2:#ffb45e"><b>5</b><span>大功能模块</span></div>
+<div class="stat" style="--s1:#4ade80;--s2:#22d3ee"><b>20+</b><span>项可见功能</span></div>
+<div class="stat" style="--s1:#ffb45e;--s2:#ff5ea8"><b>0</b><span>元 · 无门槛</span></div>
+<div class="stat" style="--s1:#a78bfa;--s2:#38bdf8"><b>6</b><span>条下载线路</span></div>
 </div>
 
 <section id="feat">
@@ -227,12 +258,11 @@ Spawnpoint Launcher</div>
 
 <section id="dl">
 <div class="dl">
-<div class="kicker">DOWNLOAD / 下载</div>
-<h2>选一条线路，拿走就开</h2>
+<div class="kicker">DOWNLOAD / 下载</div><h2>选一条线路，拿走就开</h2>
 <p class="lead" style="margin-inline:auto">内测版 · 约 31 MB · 自带运行时，免安装、不用装 JDK。官网线路直接存 zip，网盘线路跳转网盘页面转存后下，跟 PCL2 一样自己挑。</p>
 
 <div class="srcgroup">
-<div class="st">A · 官网 / 加速线路（推荐，点了直接出下载条）</div>
+<div class="st">A · 官网 / 加速线路（点了直接出下载条）</div>
 <div class="sd">不打开新网页；哪条转圈就换下一条，包名都是 SpawnpointLauncher-0.1.0-win64.zip。</div>
 <a class="btn main" href="https://ghfast.top/https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/download/v0.1.0-beta.1/SpawnpointLauncher-0.1.0-win64.zip" download>⬇ 官网下载 · 线路 ①</a>
 <br>
@@ -244,16 +274,17 @@ Spawnpoint Launcher</div>
 
 <div class="srcgroup">
 <div class="st">B · 网盘线路（点击跳转网盘页面，转存后下载）</div>
-<div class="sd">迅雷、夸克已接入；百度网盘链接发我后补齐第三张。</div>
+<div class="sd">迅雷、夸克、百度三条全部接入；提取码已写在卡片里。</div>
 <div class="srcs">
-<a class="src" href="https://pan.xunlei.com/s/VP7g9qM8JHnOxtcT2rMA0ATXA1?pwd=va9r" target="_blank" rel="noopener">⚡ 迅雷网盘<span>提取码 va9r · 转存后下载</span></a>
-<a class="src" href="https://pan.quark.cn/s/67a3e1aa9b1f" target="_blank" rel="noopener">🟣 夸克网盘<span>点击跳转 · 转存后下载</span></a>
-<a class="src wait" href="#dl">🔵 百度网盘<span>待填链接 · 发我后补</span></a>
+<a class="src" style="--n1:#3b82f6;--n2:#fb923c" href="https://pan.xunlei.com/s/VP7g9qM8JHnOxtcT2rMA0ATXA1?pwd=va9r" target="_blank" rel="noopener">⚡ 迅雷网盘<span>提取码 va9r · 转存后下载</span></a>
+<a class="src" style="--n1:#a855f7;--n2:#ec4899" href="https://pan.quark.cn/s/67a3e1aa9b1f" target="_blank" rel="noopener">🟣 夸克网盘<span>点击跳转 · 转存后下载</span></a>
+<a class="src" style="--n1:#38bdf8;--n2:#2563eb" href="https://pan.baidu.com/s/1kHUPLnnph1RRtTvl9wZLmw?pwd=1111" target="_blank" rel="noopener">🔵 百度网盘<span>提取码 1111 · 转存后下载</span></a>
 </div>
 </div>
 
 <ul class="note">
 <li>A 组点了浏览器底部出下载条；若出现错误页，换 ② / ③ / 原链，或去发行页「资产」里点同名 zip。</li>
+<li>网盘分享记得设成<b style="color:#fff">公开 / 永久有效</b>；里面躺的必须是最后那版真包（关于回来了、地址写死那版）。</li>
 <li>发行页里两个「源代码」是 GitHub 自动附的代码包，<b style="color:#fff">不是程序，别点那俩</b>。</li>
 <li>解压后请<b style="color:#fff">把整个文件夹留在一起</b>，别单独把 exe 拖到桌面。</li>
 <li>暂无代码签名，Windows 若拦截：点「更多信息」→「仍要运行」。</li>
@@ -281,7 +312,7 @@ Spawnpoint Launcher</div>
 <section>
 <div class="kicker">GET STARTED / 三步上手</div><h2>从下载到进游戏</h2>
 <div class="steps">
-<div class="step"><h3>选线路下 zip</h3><p>官网直链或网盘任选一条，约 31 MB。</p></div>
+<div class="step"><h3>选线路下 zip</h3><p>官网直链或三家网盘任选一条，约 31 MB。</p></div>
 <div class="step"><h3>完整解压</h3><p>解压出 SpawnpointLauncher 文件夹，别拆散里面的文件。</p></div>
 <div class="step"><h3>双击 exe</h3><p>自带运行时，不装 JDK、不改环境变量，直接开。</p></div>
 </div>
@@ -292,7 +323,7 @@ Spawnpoint Launcher</div>
 <div class="faq"><b>要装 Java 吗？</b><p>不用。包里自带运行时，解压即用，也不用配环境变量。</p></div>
 <div class="faq"><b>Windows 提示「未知发布者」？</b><p>内测版没做代码签名。点「更多信息 → 仍要运行」即可，不是病毒。</p></div>
 <div class="faq"><b>把 exe 单独拖到桌面，打开报错？</b><p>exe 要跟同目录的运行文件待在一起。删掉那个单独副本，从完整文件夹里右键「发送到 → 桌面快捷方式」就行。</p></div>
-<div class="faq"><b>官网线路一直转圈？</b><p>换 ② / ③ 备用线路，或直接用 B 组网盘；网盘线路不依赖 GitHub 下载域名。</p></div>
+<div class="faq"><b>官网线路一直转圈？</b><p>换 ② / ③ 备用线路，或直接用 B 组三家网盘；网盘线路不依赖 GitHub 下载域名。</p></div>
 <div class="faq"><b>版本页显示「离线清单」，预览版 / 远古版不见了？</b><p>那是当时没拉到在线版本表，自动退回了本地清单，不是功能被删。网络恢复后重开一次，分类就全回来。</p></div>
 <div class="faq"><b>点「检查更新」显示无更新？</b><p>说明当前已是最新，或更新清单暂时没拉到，重开一次就好，不影响玩。</p></div>
 <div class="faq"><b>收费吗？有赞助门槛吗？</b><p>完全免费，没有赞助墙、没有功能锁，谁都能直接下。</p></div>
