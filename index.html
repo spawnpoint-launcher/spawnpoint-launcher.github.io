@@ -155,9 +155,148 @@ box-shadow:inset 0 0 0 2px rgba(255,255,255,.24)}
 footer{border-top:1px solid var(--line);padding:30px 0 56px;color:var(--dim);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:64px}.grid{grid-template-columns:repeat(2,1fr)}.team{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.srcs{grid-template-columns:repeat(2,1fr)}.env span:first-child{width:120px}}
 @media(max-width:560px){.grid,.team,.srcs{grid-template-columns:1fr}nav a{display:none}.env div{flex-direction:column;gap:2px}.dl{padding:32px 20px}}
+
+/* ===== 视觉增强：色彩 / 文字 / 全元素动画 ===== */
+:root{--i:#6366f1;--y:#fde047;--t:#2dd4bf;--r:#fb7185;--o:#fb923c}
+body{position:relative}
+body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.55;mix-blend-mode:screen}
+body::before{width:540px;height:540px;left:-130px;top:14%;background:radial-gradient(circle,#7c5cff,#22d3ee 52%,transparent 72%);animation:orb1 19s ease-in-out infinite alternate}
+body::after{width:480px;height:480px;right:-120px;bottom:4%;background:radial-gradient(circle,#ff5ea8,#ffb45e 52%,transparent 72%);animation:orb2 23s ease-in-out infinite alternate}
+@keyframes orb1{to{transform:translate(170px,130px) scale(1.2)}}
+@keyframes orb2{to{transform:translate(-150px,-110px) scale(1.24)}}
+@keyframes hueflow{to{background-position:200% 0}}
+@keyframes breathe{0%,100%{letter-spacing:4px;opacity:.88}50%{letter-spacing:6.5px;opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.86) translateY(10px)}70%{transform:scale(1.03) translateY(-2px)}100%{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes shine{0%{left:-60%}60%,100%{left:135%}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 16px 46px rgba(124,92,255,.5),0 0 0 1px rgba(255,255,255,.18) inset,0 0 0 0 rgba(34,211,238,.32)}50%{box-shadow:0 20px 58px rgba(255,94,168,.55),0 0 0 1px rgba(255,255,255,.22) inset,0 0 28px 7px rgba(34,211,238,.32)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes nodePulse{0%,100%{box-shadow:0 0 0 0 rgba(34,211,238,.55)}50%{box-shadow:0 0 0 10px rgba(34,211,238,0)}}
+@keyframes reveal{from{opacity:.55;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* 顶栏：双层反向彩虹流光 */
+nav::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--g),var(--gr),var(--t),var(--c),var(--k),var(--p),var(--g));background-size:200% 100%;animation:slide 11s linear infinite reverse;opacity:.8}
+nav a{animation:rise .6s both}
+
+/* 文字：渐变流动 / 呼吸 / 平衡排版 */
+h1,h2,.lead{text-wrap:balance}
+h1{background-size:200% 100%;animation:hueflow 9s linear infinite}
+h2{background:linear-gradient(90deg,#fff,var(--c),var(--p),var(--k),var(--g),#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hueflow 11s linear infinite}
+.feature h2{background-size:200% 100%;animation:hueflow 9s linear infinite}
+.kicker{animation:breathe 4.2s ease-in-out infinite}
+.lead{animation:rise .7s both}
+.no,.stat b{font-variant-numeric:tabular-nums}
+.stat b{background-size:200% 100%;animation:hueflow 7s linear infinite}
+.dev .nm{background-size:200% 100%;animation:hueflow 8s linear infinite}
+.rl{animation:floaty 3.6s ease-in-out infinite}
+
+/* 徽章 / 按钮 */
+.badge{animation:pop .5s both}
+.badge:nth-child(2){animation:pop .5s both,floaty 3.4s ease-in-out infinite .5s}
+.btn.main{position:relative;overflow:hidden;animation:pulseGlow 3.2s ease-in-out infinite}
+.btn.main::after{content:"";position:absolute;top:0;bottom:0;width:36%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);animation:shine 3.8s ease-in-out infinite}
+.btn.ghost{transition:.3s}
+.btn.ghost:hover{border-color:var(--c);box-shadow:0 10px 30px rgba(34,211,238,.22)}
+
+/* 模拟窗口 / 统计 / 目录 */
+.mock .row{animation:slideIn .5s both}
+.mock .pill{animation:floaty 3s ease-in-out infinite}
+.stat{animation:pop .55s both}
+.stat:hover{border-color:var(--s1);box-shadow:0 18px 44px color-mix(in srgb,var(--s1) 28%,transparent)}
+.toc a{animation:pop .5s both}
+
+/* 功能卡：彩线流动 + 图标弹跳 */
+.card{animation:pop .55s both}
+.card::before{background:linear-gradient(90deg,var(--a,var(--p)),var(--c),var(--k),var(--t),transparent);background-size:200% 100%;animation:hueflow 5s linear infinite}
+.ico{transition:.3s}
+.card:hover .ico{transform:rotate(-10deg) scale(1.14)}
+.group>h3{animation:slideIn .55s both}
+.chip{animation:pop .5s both;transition:.25s}
+.chip:hover{transform:translateY(-4px) scale(1.06);background:rgba(255,255,255,.12)}
+.feature{animation:rise .7s both}
+.env div{animation:slideIn .5s both}
+
+/* 下载区 */
+.dl{animation:rise .75s both}
+.srcgroup{animation:rise .7s both}
+.src{animation:pop .55s both}
+.src::before{background:linear-gradient(90deg,var(--n1),var(--n2),var(--c),var(--k),var(--n1));background-size:200% 100%;animation:hueflow 5.5s linear infinite}
+.dl .subbtn{transition:.3s}
+
+/* 团队 / 步骤 / FAQ / 法律 / 页脚 */
+.dev{animation:popIn .62s cubic-bezier(.2,.8,.2,1.25) both}
+.av{animation:bloom 3.4s ease-in-out infinite}
+.step{animation:pop .55s both}
+.step::before{animation:floaty 3.2s ease-in-out infinite}
+.faq{animation:slideIn .55s both;transition:.3s}
+.faq:hover{border-left-width:8px;box-shadow:0 14px 38px rgba(255,180,94,.18)}
+.legal{background-size:200% 100%;animation:hueflow 12s linear infinite}
+footer{animation:rise .8s both}
+
+/* 新增：顶部公告飘条 */
+.notice{position:relative;overflow:hidden;background:linear-gradient(90deg,#22d3ee,#7c5cff,#ff5ea8,#ffb45e,#4ade80,#22d3ee);background-size:200% 100%;animation:hueflow 8s linear infinite;color:#0b0d1a;font-weight:900;font-size:13px;letter-spacing:.6px}
+.notice .track{display:flex;white-space:nowrap;width:max-content;padding:9px 0;animation:marquee 24s linear infinite}
+.notice .track span{padding:0 34px}
+/* 新增：文件信息四卡 */
+.infos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.info{border:1px solid var(--line);border-radius:18px;padding:20px;background:radial-gradient(260px 150px at 0 0,color-mix(in srgb,var(--a) 28%,transparent),transparent 70%),var(--card);animation:pop .55s both;transition:.3s}
+.info:hover{transform:translateY(-6px);border-color:var(--a);box-shadow:0 20px 48px color-mix(in srgb,var(--a) 32%,transparent)}
+.info .e{font-size:27px;display:block;animation:floaty 3.1s ease-in-out infinite}
+.info b{display:block;font-size:14.5px;color:#fff;margin-top:9px;word-break:break-all}
+.info span:last-child{font-size:12.5px;color:var(--dim)}
+/* 新增：更新日志时间线 */
+.timeline{position:relative;margin-top:20px;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(var(--c),var(--p),var(--k),var(--g),var(--t));background-size:100% 200%;animation:hueflow 6s linear infinite}
+.tl{position:relative;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px 20px;margin:12px 0;animation:slideIn .55s both;transition:.3s}
+.tl:hover{transform:translateX(6px);border-color:var(--c);box-shadow:0 14px 36px rgba(34,211,238,.16)}
+.tl::before{content:"";position:absolute;left:-27px;top:22px;width:13px;height:13px;border-radius:50%;background:linear-gradient(135deg,var(--c),var(--p));border:2px solid #0b0d1a;animation:nodePulse 2.4s ease-in-out infinite}
+.tl .d{font-size:11.5px;letter-spacing:2px;color:var(--c);font-weight:900}
+.tl b{color:#fff;font-size:15px}
+.tl p{color:var(--dim);font-size:13.5px;margin:6px 0 0}
+/* 新增：反馈社区三卡 */
+.comm{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cm{position:relative;overflow:hidden;color:#fff;border:1px solid transparent;border-radius:22px;padding:26px 26px 46px;background:linear-gradient(140deg,color-mix(in srgb,var(--a) 26%,transparent),transparent 70%),var(--card) padding-box,linear-gradient(140deg,var(--a),var(--b)) border-box;animation:pop .55s both;transition:.3s}
+.cm:hover{transform:translateY(-7px) scale(1.015);box-shadow:0 24px 58px color-mix(in srgb,var(--a) 40%,transparent)}
+.cm .e{font-size:30px;display:block;animation:floaty 3.2s ease-in-out infinite}
+.cm b{display:block;font-size:18px;margin-top:10px;font-weight:900}
+.cm > span:not(.e):not(.go){font-size:13px;color:var(--dim)}
+.cm .go{position:absolute;right:22px;bottom:18px;font-size:12px;font-weight:900;color:var(--c)}
+/* 新增：回到顶部 */
+.totop{position:fixed;right:22px;bottom:22px;z-index:60;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:22px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--p),var(--k));box-shadow:0 14px 36px rgba(124,92,255,.55);transition:.3s}
+.totop::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px dashed rgba(34,211,238,.65);animation:spin 9s linear infinite}
+.totop:hover{transform:scale(1.14)}
+
+/* 统一错峰：每个子元素都有自己的节拍 */
+:where(.stats,.grid,.team,.srcs,.steps,.infos,.comm,.timeline,.env,.badges,.mock,.toc,.chips,.srcgroup,#faq,#dl,#team,#feat,#log,#fileinfo,#community)>:nth-child(1){--d:.04s}
+:where(.stats,.grid,.team,.srcs,.steps,.infos,.comm,.timeline,.env,.badges,.mock,.toc,.chips,.srcgroup,#faq,#dl,#team,#feat,#log,#fileinfo,#community)>:nth-child(2){--d:.09s}
+:where(.stats,.grid,.team,.srcs,.steps,.infos,.comm,.timeline,.env,.badges,.mock,.toc,.chips,.srcgroup,#faq,#dl,#team,#feat,#log,#fileinfo,#community)>:nth-child(3){--d:.14s}
+:where(.stats,.grid,.team,.srcs,.steps,.infos,.comm,.timeline,.env,.badges,.mock,.toc,.chips,.srcgroup,#faq,#dl,#team,#feat,#log,#fileinfo,#community)>:nth-child(4){--d:.19s}
+:where(.stats,.grid,.team,.srcs,.steps,.infos,.comm,.timeline,.env,.badges,.mock,.toc,.chips,.srcgroup,#faq,#dl,#team,#feat,#log,#fileinfo,#community)>:nth-child(5){--d:.24s}
+:where(.stats,.grid,.team,.srcs,.steps,.infos,.comm,.timeline,.env,.badges,.mock,.toc,.chips,.srcgroup,#faq,#dl,#team,#feat,#log,#fileinfo,#community)>:nth-child(6){--d:.29s}
+:where(.stats,.grid,.team,.srcs,.steps,.infos,.comm,.timeline,.env,.badges,.mock,.toc,.chips,.srcgroup,#faq,#dl,#team,#feat,#log,#fileinfo,#community)>:nth-child(7){--d:.34s}
+:where(.stats,.grid,.team,.srcs,.steps,.infos,.comm,.timeline,.env,.badges,.mock,.toc,.chips,.srcgroup,#faq,#dl,#team,#feat,#log,#fileinfo,#community)>:nth-child(8){--d:.39s}
+:where(.stats,.grid,.team,.srcs,.steps,.infos,.comm,.timeline,.env,.badges,.mock,.toc,.chips,.srcgroup,#faq,#dl,#team,#feat,#log,#fileinfo,#community)>:nth-child(9){--d:.44s}
+:where(.stats,.grid,.team,.srcs,.steps,.infos,.comm,.timeline,.env,.badges,.mock,.toc,.chips,.srcgroup,#faq,#dl,#team,#feat,#log,#fileinfo,#community)>:nth-child(10){--d:.49s}
+:where(.stats,.grid,.team,.srcs,.steps,.infos,.comm,.timeline,.env,.badges,.mock,.toc,.chips,.srcgroup,#faq,#dl,#team,#feat,#log,#fileinfo,#community)>:nth-child(11){--d:.54s}
+.stat,.card,.src,.step,.info,.cm,.tl,.badge,.chip,.faq,.env div,.mock .row,.toc a,.dev,.group>h3,.lead,.srcgroup,.dl,.feature,.legal,.footer{animation-delay:var(--d,0s)}
+
+/* 支持滚动驱动的浏览器：滚到哪，哪一块亮起来 */
+@supports (animation-timeline: view()){
+ section{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% cover 20%}
+}
+@media(max-width:900px){.infos,.comm{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.infos,.comm{grid-template-columns:1fr}.totop{right:14px;bottom:14px;width:48px;height:48px}}
+
 </style>
 </head>
 <body>
+<div class="notice"><div class="track">
+<span>✦ 内测 v0.1.0-beta.1 已发布</span><span>完全免费 · 无赞助门槛</span><span>官网 / 加速 / 迅雷 · 夸克 · 百度 多条线路任选</span><span>反馈群 1121085653</span>
+<span>✦ 内测 v0.1.0-beta.1 已发布</span><span>完全免费 · 无赞助门槛</span><span>官网 / 加速 / 迅雷 · 夸克 · 百度 多条线路任选</span><span>反馈群 1121085653</span>
+</div></div>
 
 <nav><div class="wrap">
 <div class="brand">
@@ -166,7 +305,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 56px;color:var(--dim);fon
 <g stroke="#ff5ea8" stroke-width="1.1" opacity=".55" transform="translate(1.5 1.5)"><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
 </svg>
 Spawnpoint Launcher</div>
-<a href="#feat">全部功能</a><a href="#check">模组体检</a><a href="#about">环境信息</a><a href="#dl">下载</a><a href="#team">开发团队</a><a href="#faq">常见问题</a><a href="#legal">法律声明</a>
+<a href="#feat">全部功能</a><a href="#check">模组体检</a><a href="#about">环境信息</a><a href="#dl">下载</a><a href="#team">开发团队</a><a href="#faq">常见问题</a><a href="#log">更新日志</a><a href="#community">反馈社区</a><a href="#legal">法律声明</a>
 </div></nav>
 
 <div class="wrap">
@@ -310,6 +449,27 @@ Spawnpoint Launcher</div>
 </div>
 </section>
 
+<section id="fileinfo">
+<div class="kicker">FILE INFO / 下载前看一眼</div><h2>这个文件是什么</h2>
+<p class="lead">官网与三家网盘里躺的是同一个包，信息如下，别点错发行页里那两个「源代码」。</p>
+<div class="infos">
+<div class="info" style="--a:#22d3ee"><span class="e">📦</span><b>SpawnpointLauncher-0.1.0-win64.zip</b><span>唯一要下的文件名</span></div>
+<div class="info" style="--a:#7c5cff"><span class="e">💾</span><b>约 31 MB</b><span>内测首版体积</span></div>
+<div class="info" style="--a:#ff5ea8"><span class="e">🖥️</span><b>Windows 64 位</b><span>解压即用，免安装</span></div>
+<div class="info" style="--a:#4ade80"><span class="e">☕</span><b>自带运行时</b><span>不用装 JDK、不改环境变量</span></div>
+</div>
+</section>
+
+<section id="log">
+<div class="kicker">CHANGELOG / 更新日志</div><h2>官网与版本都动了啥</h2>
+<p class="lead">只记真实发生过的改动；客户端功能一律以「全部功能」一节为准。</p>
+<div class="timeline">
+<div class="tl"><div class="d">2026 · 11 · 首版</div><b>v0.1.0-beta.1 内测发布</b><p>已装模组体检、实例与版本管理、更新 / 跳过、清除跳过记录、关于页环境信息随包提供。</p></div>
+<div class="tl"><div class="d">2026 · 11 · 官网</div><b>彩色主题官网上线</b><p>接入 A 组加速线路与迅雷 / 夸克 / 百度三家网盘，多条线路任选，下载不再只靠一条链。</p></div>
+<div class="tl"><div class="d">2026 · 11 · 推送</div><b>更新清单 version.json 接入</b><p>启动器「检查更新」链路打通；以后发新版只需改版本号并上传新包。</p></div>
+</div>
+</section>
+
 <section id="team">
 <div class="kicker">DEVELOPMENT TEAM / 开发团队</div><h2>开发团队</h2>
 <p class="lead">以下 9 位均为 Spawnpoint Launcher 的开发者，排名不分先后。</p>
@@ -332,6 +492,16 @@ Spawnpoint Launcher</div>
 <div class="step"><h3>选线路下 zip</h3><p>官网直链或三家网盘任选一条，约 31 MB。</p></div>
 <div class="step"><h3>完整解压</h3><p>解压出 SpawnpointLauncher 文件夹，别拆散里面的文件。</p></div>
 <div class="step"><h3>双击 exe</h3><p>自带运行时，不装 JDK、不改环境变量，直接开。</p></div>
+</div>
+</section>
+
+<section id="community">
+<div class="kicker">COMMUNITY / 反馈与社区</div><h2>有问题，找得到人</h2>
+<p class="lead">内测期所有反馈都收在 QQ 群 1121085653，三条路都通到同一个地方。</p>
+<div class="comm">
+<div class="cm" style="--a:#22d3ee;--b:#7c5cff"><span class="e">🐛</span><b>问题反馈</b><span>启动报错、体检结果看不懂，丢群里有人看</span><span class="go">群 1121085653</span></div>
+<div class="cm" style="--a:#ff5ea8;--b:#ffb45e"><span class="e">💡</span><b>功能建议</b><span>想加什么、想改什么，直接说，不设门槛</span><span class="go">群 1121085653</span></div>
+<div class="cm" style="--a:#4ade80;--b:#38bdf8"><span class="e">🤝</span><b>想一起做</b><span>开发、美术、文案都欢迎，排名不分先后</span><span class="go">群 1121085653</span></div>
 </div>
 </section>
 
@@ -369,5 +539,6 @@ Spawnpoint Launcher</div>
 
 <footer><span>© Spawnpoint Launcher</span><span>免费 · 无赞助门槛 · 反馈群 1121085653</span></footer>
 </div>
+<a class="totop" href="#home" aria-label="回到顶部">↑</a>
 </body>
 </html>
