@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spawnpoint Launcher · 官方主页</title>
+<style>
+:root{--p:#7c5cff;--c:#22d3ee;--k:#ff5ea8;--g:#ffb45e;--gr:#4ade80;--ink:#f6f3ff;--dim:#c2c8de;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+[id]{scroll-margin-top:84px}
+body{margin:0;font-family:system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);line-height:1.75;
+background:radial-gradient(900px 620px at 8% 0%,#3a2a7a,transparent 62%),radial-gradient(820px 620px at 96% 8%,#0d5a72,transparent 62%),radial-gradient(900px 720px at 50% 100%,#6a1f52,transparent 62%),#0b0d1a;
+background-repeat:no-repeat}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:50;background:rgba(11,13,26,.94);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;height:66px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:18px;letter-spacing:.4px;display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand .logo{width:34px;height:34px;display:block}
+nav a{color:var(--dim);text-decoration:none;font-size:13.5px;font-weight:600}
+nav a:hover{color:#fff;text-shadow:0 0 14px var(--c)}
+.hero{padding:90px 0 66px;display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:center}
+.hero-logo{width:64px;height:64px;display:block;margin-bottom:14px}
+.hero h1{font-size:clamp(42px,7vw,80px);line-height:1.05;margin:18px 0 12px;font-weight:900;letter-spacing:-2px;background:linear-gradient(100deg,#fff,var(--c) 35%,var(--p) 62%,var(--k));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .en{font-size:clamp(16px,2.2vw,24px);font-weight:800;letter-spacing:5px;color:var(--c)}
+.hero p{color:var(--dim);font-size:17px;max-width:580px;margin:0}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 28px}
+.badge{border:1px solid var(--line);background:var(--card);padding:7px 15px;border-radius:999px;font-size:13px;font-weight:700}
+.badge.hot{background:linear-gradient(90deg,var(--g),var(--k));color:#14101f;border:0}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:900;font-size:16px;padding:16px 30px;border-radius:16px}
+.btn.main{background:linear-gradient(100deg,var(--p),var(--k));color:#fff;box-shadow:0 14px 40px rgba(124,92,255,.45)}
+.btn.ghost{border:1px solid var(--line);background:var(--card);color:#fff}
+.btn:hover{transform:translateY(-3px)}
+.mock{border-radius:24px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(124,92,255,.22),rgba(34,211,238,.08));padding:18px;box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.mock .bar{display:flex;gap:7px;margin-bottom:14px}.mock .bar i{width:11px;height:11px;border-radius:50%;display:block}
+.mock .row{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:8px 0;font-size:13px}
+.mock .mlogo{width:26px;height:26px;flex:none}
+.mock .pill{margin-left:auto;font-size:11px;padding:3px 9px;border-radius:999px;background:var(--gr);color:#06210f;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:0 0 76px}
+.stat{text-align:center;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:20px 10px}
+.stat b{display:block;font-size:30px;font-weight:900;background:linear-gradient(90deg,var(--c),var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:12px;color:var(--dim)}
+section{margin:0 0 70px}
+.kicker{font-size:12px;letter-spacing:4px;font-weight:800;color:var(--c);text-transform:uppercase}
+h2{font-size:clamp(27px,3.8vw,44px);margin:8px 0 10px;font-weight:900;letter-spacing:-1px}
+.lead{color:var(--dim);max-width:760px;margin:0 0 28px;font-size:15px}
+.toc{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 28px}
+.toc a{font-size:13px;font-weight:700;text-decoration:none;color:var(--dim);border:1px solid var(--line);background:var(--card);padding:8px 15px;border-radius:999px}
+.toc a:hover{color:#fff;border-color:var(--c)}
+.group{margin:0 0 28px}
+.group>h3{font-size:19px;font-weight:900;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.group>h3::before{content:"";width:5px;height:20px;border-radius:4px;background:linear-gradient(var(--c),var(--p))}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:22px}
+.card:hover{border-color:var(--a,var(--p));box-shadow:0 18px 46px rgba(0,0,0,.4)}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px;margin-bottom:14px;background:linear-gradient(135deg,var(--a,var(--p)),transparent);border:1px solid var(--line)}
+.card h4{font-size:16px;margin:0 0 6px;font-weight:800}.card p{color:var(--dim);font-size:13.5px;margin:0}
+.feature{border:1px solid var(--line);border-radius:28px;padding:38px;background:linear-gradient(120deg,rgba(124,92,255,.16),rgba(255,94,168,.10))}
+.feature h2{font-size:clamp(25px,3.4vw,38px)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}
+.chip{font-size:13px;font-weight:700;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+.env{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
+.env div{display:flex;gap:16px;padding:12px 20px;border-bottom:1px solid var(--line);font-size:14px}
+.env div:last-child{border-bottom:0}
+.env span:first-child{width:170px;flex:none;color:var(--dim)}
+.env span:last-child{color:#fff;font-weight:700;word-break:break-all}
+.dl{border:1px solid var(--line);border-radius:30px;padding:44px;text-align:center;background:radial-gradient(700px 300px at 50% 0%,rgba(255,180,94,.22),transparent 70%),var(--card)}
+.dl .btn{font-size:20px;padding:20px 44px}
+.dl .subbtn{font-size:14px;padding:13px 26px;margin-top:14px}
+.note{color:var(--dim);font-size:13px;margin-top:20px;text-align:left;max-width:660px;margin-inline:auto}
+.note li{margin:6px 0}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dev{display:flex;align-items:center;gap:15px;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px 18px}
+.dev:hover{border-color:var(--a)}
+.av{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:21px;font-weight:900;color:#0b0d1a;background:linear-gradient(135deg,var(--a),var(--b))}
+.dev .no{font-size:11px;letter-spacing:2px;color:var(--dim);font-weight:800}
+.dev .nm{font-size:17px;font-weight:900}
+.dev .rl{margin-left:auto;font-size:12px;color:var(--c);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--card)}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:block;font-size:28px;font-weight:900;color:var(--c);margin-bottom:8px}
+.step h3{margin:0 0 6px;font-size:16px}.step p{color:var(--dim);font-size:13.5px;margin:0}
+.faq{border:1px solid var(--line);border-radius:18px;padding:16px 22px;background:var(--card);margin:10px 0}
+.faq b{color:var(--g);font-size:15px}.faq p{margin:6px 0 0;color:var(--dim);font-size:13.5px}
+.legal{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:18px;padding:24px 28px;background:var(--card)}
+.legal h3{font-size:17px;margin:0 0 10px;font-weight:900}
+.legal p{color:var(--dim);font-size:13.5px;margin:8px 0}
+.legal ul{color:var(--dim);font-size:13.5px;padding-left:20px;margin:8px 0}
+.legal strong{color:#fff}
+footer{border-top:1px solid var(--line);padding:30px 0 56px;color:var(--dim);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:60px}.grid{grid-template-columns:repeat(2,1fr)}.team{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.env span:first-child{width:120px}}
+@media(max-width:560px){.grid,.team{grid-template-columns:1fr}nav a{display:none}.env div{flex-direction:column;gap:2px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+<div class="brand">
+<svg class="logo" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-label="Spawnpoint Launcher">
+<g stroke="#22d3ee" stroke-width="1.7"><path d="M6 15V9a3 3 0 0 1 3-3h6M33 6h6a3 3 0 0 1 3 3v6M42 33v6a3 3 0 0 1-3 3h-6M15 42H9a3 3 0 0 1-3-3v-6"/><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
+<g stroke="#ff5ea8" stroke-width="1.1" opacity=".5" transform="translate(1.5 1.5)"><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
+</svg>
+Spawnpoint Launcher</div>
+<a href="#feat">全部功能</a><a href="#check">模组体检</a><a href="#about">环境信息</a><a href="#dl">下载</a><a href="#team">开发团队</a><a href="#faq">常见问题</a><a href="#legal">法律声明</a>
+</div></nav>
+
+<div class="wrap">
+<div class="hero" id="home">
+<div>
+<svg class="hero-logo" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<g stroke="#22d3ee" stroke-width="1.5"><path d="M6 15V9a3 3 0 0 1 3-3h6M33 6h6a3 3 0 0 1 3 3v6M42 33v6a3 3 0 0 1-3 3h-6M15 42H9a3 3 0 0 1-3-3v-6"/><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
+<g stroke="#ff5ea8" stroke-width="1" opacity=".5" transform="translate(1.6 1.6)"><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
+</svg>
+<div class="en">SPAWNPOINT LAUNCHER</div>
+<h1>Spawnpoint<br>Launcher</h1>
+<p>给 Minecraft 玩家做的桌面客户端。界面好看，实例和模组摆得清清楚楚，还自带一套「已装模组体检」——装崩了不用自己翻文件夹，扫一遍就知道哪儿出问题。完全免费，没有赞助门槛。</p>
+<div class="badges">
+<span class="badge hot">完全免费 · 无赞助门槛</span>
+<span class="badge">内测 v0.1.0-beta.1</span>
+<span class="badge">Pre-release</span>
+<span class="badge">Windows 64 位</span>
+<span class="badge">免装 JDK</span>
+</div>
+<div class="btns"><a class="btn main" href="#dl">⬇ 下载 Windows 版</a><a class="btn ghost" href="#feat">先看全部功能 →</a></div>
+</div>
+<div class="mock">
+<div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+<div class="row">
+<svg class="mlogo" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<g stroke="#22d3ee" stroke-width="1.9"><path d="M6 15V9a3 3 0 0 1 3-3h6M33 6h6a3 3 0 0 1 3 3v6M42 33v6a3 3 0 0 1-3 3h-6M15 42H9a3 3 0 0 1-3-3v-6"/><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
+<g stroke="#ff5ea8" stroke-width="1.2" opacity=".5" transform="translate(1.4 1.4)"><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
+</svg>
+<div>Spawnpoint Launcher<br><small style="color:#c2c8de">实例 · 1.21.1</small></div><span class="pill">就绪</span></div>
+<div class="row"><span>🎨</span><div>彩色玻璃界面 / 动态壁纸</div></div>
+<div class="row"><span>🧩</span><div>已装模组体检</div><span class="pill">通过</span></div>
+<div class="row"><span>🔄</span><div>更新推送</div><span class="pill">最新</span></div>
+<div class="row"><span>📸</span><div>截图中心 / 皮肤选择器</div></div>
+</div>
+</div>
+
+<div class="stats">
+<div class="stat"><b>9</b><span>位开发者</span></div>
+<div class="stat"><b>5</b><span>大功能模块</span></div>
+<div class="stat"><b>20+</b><span>项可见功能</span></div>
+<div class="stat"><b>0</b><span>元 · 无门槛</span></div>
+<div class="stat"><b>1</b><span>个 zip 直接用</span></div>
+</div>
+
+<section id="feat">
+<div class="kicker">ALL FEATURES / 全部功能</div><h2>里面到底有什么</h2>
+<p class="lead">按客户端里能点到的模块一组一组列全，不藏功能、不写空话。点小标签可以直接跳到某一块。</p>
+<div class="toc">
+<a href="#g1">① 界面与个性化</a><a href="#g2">② 实例与版本</a><a href="#g3">③ 模组体检</a><a href="#g4">④ 更新与维护</a><a href="#g5">⑤ 开箱即用</a><a href="#about">关于 · 环境信息</a><a href="#legal">法律声明</a>
+</div>
+
+<div class="group" id="g1"><h3>① 界面与个性化</h3><div class="grid">
+<div class="card" style="--a:#7c5cff"><div class="ico">🪟</div><h4>彩色玻璃界面</h4><p>半透明卡片配流光层次，信息分层清楚，看久了不累眼。</p></div>
+<div class="card" style="--a:#22d3ee"><div class="ico">🌌</div><h4>动态 / 静态壁纸</h4><p>背景随时换，动态和静态两种都支持，想安静就切静态。</p></div>
+<div class="card" style="--a:#4ade80"><div class="ico">🧍</div><h4>皮肤选择器</h4><p>皮肤切换和预览收在一处，点一下就换，不用进文件夹找图。</p></div>
+<div class="card" style="--a:#a78bfa"><div class="ico">📸</div><h4>截图中心</h4><p>游戏截图统一归档、集中翻看，比一层层点进目录快得多。</p></div>
+</div></div>
+
+<div class="group" id="g2"><h3>② 实例与版本</h3><div class="grid">
+<div class="card" style="--a:#ff5ea8"><div class="ico">📦</div><h4>实例管理</h4><p>多套游戏实例分开摆，版本、模组、配置互不干扰，想玩哪套点哪套。</p></div>
+<div class="card" style="--a:#ffb45e"><div class="ico">🔎</div><h4>发现模组</h4><p>在客户端里直接逛、直接装，少开一堆网页和下载页。</p></div>
+<div class="card" style="--a:#38bdf8"><div class="ico">📚</div><h4>版本分类浏览</h4><p>正式版、预览版（快照）、远古版、愚人节版分组列，找老版本不用翻半天。</p></div>
+<div class="card" style="--a:#fb7185"><div class="ico">📴</div><h4>离线清单兜底</h4><p>网络没拉到在线版本表时，自动用本地清单，照样能选版本、能开。</p></div>
+</div></div>
+
+<div class="group" id="g3"><h3>③ 模组体检（独有能力）</h3><div class="grid">
+<div class="card" style="--a:#7c5cff"><div class="ico">🧩</div><h4>整包 jar 扫描</h4><p>把已装模组一次性扫完，不用手动对着 mods 文件夹一个个查。</p></div>
+<div class="card" style="--a:#22d3ee"><div class="ico">🧾</div><h4>分级报告</h4><p>按严重程度标红标黄，哪条致命、哪条只是提醒，一眼分得清。</p></div>
+<div class="card" style="--a:#4ade80"><div class="ico">🛠️</div><h4>一键就地修复</h4><p>能自动处理的直接在原目录修好，不用来回搬文件、重装整合包。</p></div>
+<div class="card" style="--a:#ff5ea8"><div class="ico">🔍</div><h4>问题逐项定位</h4><p>前置缺失、版本不符、显式互斥、加载器 / MC / Java / 端位错配、重复与损坏 jar，逐条点名。</p></div>
+</div></div>
+
+<div class="group" id="g4"><h3>④ 更新与维护</h3><div class="grid">
+<div class="card" style="--a:#38bdf8"><div class="ico">🔄</div><h4>内置更新推送</h4><p>仓库一推新版，客户端自己弹提示，不用到处找新链接。</p></div>
+<div class="card" style="--a:#a78bfa"><div class="ico">✅</div><h4>更新 / 跳过 自选</h4><p>弹出来后更不更由你定，点跳过就先不打扰，不强制升级。</p></div>
+<div class="card" style="--a:#fb7185"><div class="ico">🧹</div><h4>清除跳过记录</h4><p>之前点过「跳过」的版本，想重新看提示，一键清掉记录就回来。</p></div>
+<div class="card" style="--a:#ffb45e"><div class="ico">ℹ️</div><h4>关于页环境信息</h4><p>虚拟机、JVM 位数、Java 目录、JavaFX 版本全都列出来，排错时不用自己猜。</p></div>
+</div></div>
+
+<div class="group" id="g5"><h3>⑤ 开箱即用</h3><div class="grid">
+<div class="card" style="--a:#4ade80"><div class="ico">📥</div><h4>免安装</h4><p>不用走安装向导、不写注册表，解压完就是一个完整文件夹。</p></div>
+<div class="card" style="--a:#22d3ee"><div class="ico">☕</div><h4>不用装 JDK</h4><p>包里自带运行时，不用配 Java、不用改环境变量。</p></div>
+<div class="card" style="--a:#7c5cff"><div class="ico">🖱️</div><h4>双击就开</h4><p>解压后双击 <code>SpawnpointLauncher.exe</code>，没有多余步骤。</p></div>
+<div class="card" style="--a:#ff5ea8"><div class="ico">💬</div><h4>反馈群</h4><p>问题、建议、想一起做都在 <b style="color:#fff">1121085653</b>，有人看。</p></div>
+</div></div>
+</section>
+
+<section id="check">
+<div class="feature">
+<div class="kicker">SPOTLIGHT / 为什么值得单独说</div><h2>已装模组体检</h2>
+<p class="lead">整合包最怕「启动即崩」，而崩的原因往往就藏在 mods 文件夹里。它把整包扫一遍，按严重程度出报告，能修的直接就地修好。下面这些情况全在检查范围内：</p>
+<div class="chips">
+<span class="chip">前置缺失</span><span class="chip">版本不符</span><span class="chip">显式互斥</span>
+<span class="chip">加载器错配</span><span class="chip">MC 版本错配</span><span class="chip">Java 版本错配</span>
+<span class="chip">端位错配（客户端 / 服务端）</span><span class="chip">重复 jar</span><span class="chip">损坏 jar</span>
+<span class="chip">分级报告</span><span class="chip">一键就地修复</span>
+</div>
+<p style="color:var(--dim);font-size:13.5px;margin:0">不用背哪两个模组不能一起装，也不用为了一个缺失前置把整包翻一遍——扫完直接告诉你哪里红、哪里黄、哪些能一键处理。</p>
+</div>
+</section>
+
+<section id="about">
+<div class="kicker">ABOUT / 关于页</div><h2>运行环境，一眼看清</h2>
+<p class="lead">客户端「关于」页里直接列出的环境信息，排错、报 bug 时照着念就行。</p>
+<div class="env">
+<div><span>虚拟机</span><span>OpenJDK 64-Bit Server VM</span></div>
+<div><span>JVM 位数</span><span>64 位</span></div>
+<div><span>Java 目录</span><span>随包自带运行时（解压目录内）</span></div>
+<div><span>JavaFX</span><span>21.0.6</span></div>
+<div><span>当前版本</span><span>v0.1.0-beta.1 · Pre-release</span></div>
+<div><span>开发团队</span><span>9 位，排名不分先后</span></div>
+<div><span>法律声明</span><span>见本页「法律声明」一节</span></div>
+</div>
+</section>
+
+<section id="dl">
+<div class="dl">
+<div class="kicker">DOWNLOAD / 下载</div><h2>拿走，解压，双击</h2>
+<p class="lead" style="margin-inline:auto">内测版 · 约 31 MB · 自带运行时，免安装、不用装 JDK。点大按钮直接开始存 zip。</p>
+<a class="btn main" href="https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/download/v0.1.0-beta.1/SpawnpointLauncher-0.1.0-win64.zip" download>⬇ 一键下载 Windows 版（zip）</a>
+<br><a class="btn ghost subbtn" href="https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/tag/v0.1.0-beta.1">直链转圈？去发行页手动下 →</a>
+<ul class="note">
+<li>大按钮点了就存 <code>SpawnpointLauncher-0.1.0-win64.zip</code>；转圈 / 404 就用下面小按钮，去「资产」里点同名 zip。</li>
+<li>发行页里两个「源代码」是 GitHub 自动附的代码包，<b style="color:#fff">不是程序，别点那俩</b>。</li>
+<li>解压后请<b style="color:#fff">把整个文件夹留在一起</b>，别单独把 exe 拖到桌面。</li>
+<li>暂无代码签名，Windows 若拦截：点「更多信息」→「仍要运行」。</li>
+<li>这里下载的是客户端本体；游戏版本与模组在客户端里再选、再装。</li>
+</ul>
+</div>
+</section>
+
+<section id="team">
+<div class="kicker">DEVELOPMENT TEAM / 开发团队</div><h2>写它的人</h2>
+<p class="lead">以下 9 位均为 Spawnpoint Launcher 的开发者，排名不分先后。</p>
+<div class="team">
+<div class="dev" style="--a:#7c5cff;--b:#22d3ee"><div class="av">深</div><div><div class="no">01</div><div class="nm">深林</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#ff5ea8;--b:#ffb45e"><div class="av">灰</div><div><div class="no">02</div><div class="nm">灰煜</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#4ade80;--b:#22d3ee"><div class="av">方</div><div><div class="no">03</div><div class="nm">方块匠</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#38bdf8;--b:#7c5cff"><div class="av">像</div><div><div class="no">04</div><div class="nm">像素手</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#fb7185;--b:#a78bfa"><div class="av">N</div><div><div class="no">05</div><div class="nm">Nexa</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#ffb45e;--b:#ff5ea8"><div class="av">K</div><div><div class="no">06</div><div class="nm">Kairo</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#22d3ee;--b:#4ade80"><div class="av">L</div><div><div class="no">07</div><div class="nm">Lumen</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#a78bfa;--b:#38bdf8"><div class="av">B</div><div><div class="no">08</div><div class="nm">ByteCraft</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#f472b6;--b:#fbbf24"><div class="av">NM</div><div><div class="no">09</div><div class="nm">NexMineLumina</div></div><span class="rl">开发者</span></div>
+</div>
+</section>
+
+<section>
+<div class="kicker">GET STARTED / 三步上手</div><h2>从下载到进游戏</h2>
+<div class="steps">
+<div class="step"><h3>下载 zip</h3><p>点官网大按钮直接存包，约 31 MB。</p></div>
+<div class="step"><h3>完整解压</h3><p>解压出 SpawnpointLauncher 文件夹，别拆散里面的文件。</p></div>
+<div class="step"><h3>双击 exe</h3><p>自带运行时，不装 JDK、不改环境变量，直接开。</p></div>
+</div>
+</section>
+
+<section id="faq">
+<div class="kicker">FAQ / 常见问题</div><h2>先把话说明白</h2>
+<div class="faq"><b>要装 Java 吗？</b><p>不用。包里自带运行时，解压即用，也不用配环境变量。</p></div>
+<div class="faq"><b>Windows 提示「未知发布者」？</b><p>内测版没做代码签名。点「更多信息 → 仍要运行」即可，不是病毒。</p></div>
+<div class="faq"><b>把 exe 单独拖到桌面，打开报错？</b><p>exe 要跟同目录的运行文件待在一起。删掉那个单独副本，从完整文件夹里右键「发送到 → 桌面快捷方式」就行。</p></div>
+<div class="faq"><b>版本页显示「离线清单」，预览版 / 远古版不见了？</b><p>那是当时没拉到在线版本表，自动退回了本地清单，不是功能被删。网络恢复后重开一次，分类就全回来。</p></div>
+<div class="faq"><b>点「检查更新」显示无更新？</b><p>说明当前已是最新，或更新清单暂时没拉到，重开一次就好，不影响玩。</p></div>
+<div class="faq"><b>收费吗？有赞助门槛吗？</b><p>完全免费，没有赞助墙、没有功能锁，谁都能直接下。</p></div>
+<div class="faq"><b>发行页里那两个「源代码」是什么？</b><p>GitHub 自动附的代码压缩包，给看代码用的，不是程序。要玩就点上面那个 win64 的 zip。</p></div>
+</section>
+
+<section id="legal">
+<div class="kicker">LEGAL NOTICE / 法律声明</div><h2>著作权与许可</h2>
+<div class="legal">
+<h3>著作权人</h3>
+<p><strong>深林、灰煜、方块匠、像素手、Nexa、Kairo、Lumen、ByteCraft、NexMineLumina</strong>。以上 9 位均为 Spawnpoint Launcher 的开发者，排名不分先后。</p>
+<h3>许可范围</h3>
+<ul>
+<li>本软件仅授予<strong>最终用户个人、非商业、免费使用</strong>之授权。</li>
+<li>本软件免费提供，不设赞助门槛、不锁功能。</li>
+<li><strong>完整许可条款以客户端内「关于 · 法律声明」为准</strong>，本页为摘要；两处表述不一致时，以客户端内文本为准。</li>
+</ul>
+<h3>商标与归属</h3>
+<p>Minecraft 为 Mojang / Microsoft 相关商标。<strong>Spawnpoint Launcher 与其无隶属关系</strong>，也不是其官方产品。客户端内涉及的游戏版本、模组名称归各自权利人所有。</p>
+<h3>内测版说明</h3>
+<p>当前为 <strong>v0.1.0-beta.1（Pre-release）</strong> 内测版本，暂未做代码签名，Windows 可能提示「未知发布者」。功能与界面仍会调整，请以实际下载到的版本为准。</p>
+<h3>反馈与联系</h3>
+<p>问题、建议、著作权相关事宜，可在反馈群 <strong>1121085653</strong> 中提出。</p>
+</div>
+</section>
+
+<footer><span>© Spawnpoint Launcher</span><span>免费 · 无赞助门槛 · 反馈群 1121085653</span></footer>
+</div>
+</body>
+</html>
