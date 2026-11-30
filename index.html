@@ -109,13 +109,30 @@ box-shadow:0 12px 34px rgba(0,0,0,.28);transition:.25s}
 .note{color:var(--dim);font-size:13px;margin-top:24px;text-align:left;max-width:680px;margin-inline:auto}
 .note li{margin:6px 0}
 .team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.dev{display:flex;align-items:center;gap:15px;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px 18px;transition:.25s}
-.dev:hover{transform:translateY(-5px);border-color:var(--a);box-shadow:0 18px 44px rgba(0,0,0,.4)}
-.av{width:56px;height:56px;flex:none;border-radius:17px;object-fit:cover;display:block;border:2px solid var(--a);background:#0d1020;box-shadow:0 10px 26px color-mix(in srgb,var(--a) 45%,transparent);transition:.25s}
-.dev:hover .av{transform:scale(1.07)}
-.dev .no{font-size:11px;letter-spacing:2px;color:var(--dim);font-weight:900}
-.dev .nm{font-size:17px;font-weight:900}
-.dev .rl{margin-left:auto;font-size:12px;color:var(--c);font-weight:800}
+.dev{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:24px;padding:16px 18px;
+background:linear-gradient(125deg,color-mix(in srgb,var(--a) 20%,transparent),transparent 58%),var(--card);
+animation:popIn .62s cubic-bezier(.2,.8,.2,1.25) backwards;
+transition:transform .32s cubic-bezier(.2,.8,.2,1.3),box-shadow .32s,border-color .32s}
+.dev::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--a),var(--b),var(--c),transparent)}
+.dev:hover{transform:translateY(-7px) scale(1.018);border-color:var(--a);box-shadow:0 26px 60px color-mix(in srgb,var(--a) 38%,transparent)}
+.dev:nth-child(1){animation-delay:.04s}.dev:nth-child(2){animation-delay:.10s}.dev:nth-child(3){animation-delay:.16s}
+.dev:nth-child(4){animation-delay:.22s}.dev:nth-child(5){animation-delay:.28s}.dev:nth-child(6){animation-delay:.34s}
+.dev:nth-child(7){animation-delay:.40s}.dev:nth-child(8){animation-delay:.46s}.dev:nth-child(9){animation-delay:.52s}
+.av{position:relative;width:64px;height:64px;flex:none;border-radius:50%;padding:3px;
+background:conic-gradient(from 210deg,var(--a),var(--b),var(--c),var(--a));
+animation:bloom 3.4s ease-in-out infinite}
+.av::before{content:attr(data-fallback);position:absolute;inset:3px;border-radius:50%;display:grid;place-items:center;
+font-size:25px;font-weight:900;color:#0b0d1a;background:linear-gradient(140deg,var(--a),var(--b));z-index:0}
+.av::after{content:"";position:absolute;inset:3px;border-radius:50%;z-index:1;
+background-image:var(--img);background-size:cover;background-position:center;
+box-shadow:inset 0 0 0 2px rgba(255,255,255,.24)}
+.dev:hover .av{animation:jelly .78s cubic-bezier(.22,.7,.24,1.25),bloom 3.4s ease-in-out infinite}
+@keyframes popIn{0%{transform:scale(.62) translateY(14px)}62%{transform:scale(1.06) translateY(-3px)}100%{transform:scale(1) translateY(0)}}
+@keyframes jelly{0%{transform:scale(1,1)}22%{transform:scale(1.26,.74)}42%{transform:scale(.83,1.2)}60%{transform:scale(1.11,.91)}78%{transform:scale(.96,1.06)}100%{transform:scale(1,1)}}
+@keyframes bloom{0%,100%{box-shadow:0 10px 28px color-mix(in srgb,var(--a) 45%,transparent),0 0 0 0 color-mix(in srgb,var(--b) 30%,transparent)}50%{box-shadow:0 14px 36px color-mix(in srgb,var(--a) 68%,transparent),0 0 20px 4px color-mix(in srgb,var(--b) 36%,transparent)}}
+.dev .no{font-size:11px;letter-spacing:2px;font-weight:900;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dev .nm{font-size:18px;font-weight:900;background:linear-gradient(90deg,#fff 20%,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dev .rl{margin-left:auto;font-size:11.5px;font-weight:900;padding:5px 12px;border-radius:999px;color:#fff;background:linear-gradient(100deg,var(--a),var(--b));box-shadow:0 6px 18px color-mix(in srgb,var(--a) 45%,transparent);white-space:nowrap}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
 .step{border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--card)}
 .step::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:block;font-size:30px;font-weight:900;background:linear-gradient(90deg,var(--c),var(--k));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
@@ -295,17 +312,17 @@ Spawnpoint Launcher</div>
 
 <section id="team">
 <div class="kicker">DEVELOPMENT TEAM / 开发团队</div><h2>写它的人</h2>
-<p class="lead">以下 9 位均为 Spawnpoint Launcher 的开发者，排名不分先后。</p>
+<p class="lead">以下 9 位均为 Spawnpoint Launcher 的开发者，排名不分先后。鼠标碰一下，头像会 Q 弹一下。</p>
 <div class="team">
-<div class="dev" style="--a:#7c5cff;--b:#22d3ee"><img class="av" src="01.jpg" alt="深林"><div><div class="no">01</div><div class="nm">深林</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#ff5ea8;--b:#ffb45e"><img class="av" src="02.jpg" alt="灰煜"><div><div class="no">02</div><div class="nm">灰煜</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#4ade80;--b:#22d3ee"><img class="av" src="03.jpg" alt="方块匠"><div><div class="no">03</div><div class="nm">方块匠</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#38bdf8;--b:#7c5cff"><img class="av" src="04.jpg" alt="像素手"><div><div class="no">04</div><div class="nm">像素手</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#fb7185;--b:#a78bfa"><img class="av" src="05.jpg" alt="Nexa"><div><div class="no">05</div><div class="nm">Nexa</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#ffb45e;--b:#ff5ea8"><img class="av" src="06.jpg" alt="Kairo"><div><div class="no">06</div><div class="nm">Kairo</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#22d3ee;--b:#4ade80"><img class="av" src="07.jpg" alt="Lumen"><div><div class="no">07</div><div class="nm">Lumen</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#a78bfa;--b:#38bdf8"><img class="av" src="08.jpg" alt="ByteCraft"><div><div class="no">08</div><div class="nm">ByteCraft</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#f472b6;--b:#fbbf24"><img class="av" src="09.jpg" alt="NexMineLumina"><div><div class="no">09</div><div class="nm">NexMineLumina</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#7c5cff;--b:#22d3ee;--c:#a78bfa"><div class="av" data-fallback="深" style="--img:url(01.jpg)"></div><div><div class="no">01</div><div class="nm">深林</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#ff5ea8;--b:#ffb45e;--c:#fb7185"><div class="av" data-fallback="灰" style="--img:url(02.jpg)"></div><div><div class="no">02</div><div class="nm">灰煜</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#4ade80;--b:#22d3ee;--c:#38bdf8"><div class="av" data-fallback="方" style="--img:url(03.jpg)"></div><div><div class="no">03</div><div class="nm">方块匠</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#38bdf8;--b:#7c5cff;--c:#818cf8"><div class="av" data-fallback="像" style="--img:url(04.jpg)"></div><div><div class="no">04</div><div class="nm">像素手</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#fb7185;--b:#a78bfa;--c:#f472b6"><div class="av" data-fallback="N" style="--img:url(05.jpg)"></div><div><div class="no">05</div><div class="nm">Nexa</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#ffb45e;--b:#ff5ea8;--c:#fbbf24"><div class="av" data-fallback="K" style="--img:url(06.jpg)"></div><div><div class="no">06</div><div class="nm">Kairo</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#22d3ee;--b:#4ade80;--c:#67e8f9"><div class="av" data-fallback="L" style="--img:url(07.jpg)"></div><div><div class="no">07</div><div class="nm">Lumen</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#a78bfa;--b:#38bdf8;--c:#c084fc"><div class="av" data-fallback="B" style="--img:url(08.jpg)"></div><div><div class="no">08</div><div class="nm">ByteCraft</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#f472b6;--b:#fbbf24;--c:#ff5ea8"><div class="av" data-fallback="NM" style="--img:url(09.jpg)"></div><div><div class="no">09</div><div class="nm">NexMineLumina</div></div><span class="rl">开发者</span></div>
 </div>
 </section>
 
