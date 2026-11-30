@@ -69,10 +69,9 @@ h2{font-size:clamp(28px,3.9vw,46px);margin:8px 0 10px;font-weight:900;letter-spa
 .group>h3::before{content:"";width:6px;height:22px;border-radius:5px;background:linear-gradient(var(--c),var(--p),var(--k));box-shadow:0 0 18px rgba(124,92,255,.6)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;padding:22px;
-background:radial-gradient(340px 180px at 0 0,color-mix(in srgb,var(--a,var(--p)) 22%,transparent),transparent 70%),var(--card)}
+background:radial-gradient(340px 180px at 0 0,color-mix(in srgb,var(--a,var(--p)) 22%,transparent),transparent 70%),var(--card);transition:.28s}
 .card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--a,var(--p)),transparent)}
 .card:hover{border-color:var(--a,var(--p));box-shadow:0 20px 52px color-mix(in srgb,var(--a,var(--p)) 28%,transparent);transform:translateY(-5px)}
-.card{transition:.28s}
 .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px;margin-bottom:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--a,var(--p)) 55%,transparent),transparent);border:1px solid var(--line)}
 .card h4{font-size:16px;margin:0 0 6px;font-weight:900}.card p{color:var(--dim);font-size:13.5px;margin:0}
 .feature{position:relative;overflow:hidden;border:1px solid transparent;border-radius:28px;padding:40px;
@@ -81,7 +80,7 @@ linear-gradient(120deg,var(--p),var(--k),var(--c)) border-box;
 box-shadow:0 24px 70px rgba(124,92,255,.2)}
 .feature h2{font-size:clamp(25px,3.5vw,40px);background:linear-gradient(90deg,#fff,var(--c),var(--k));-webkit-background-clip:text;background-clip:text;color:transparent}
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}
-.chip{font-size:13px;font-weight:800;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);transition:.2s}
+.chip{font-size:13px;font-weight:800;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
 .chip:nth-child(3n+1){border-color:rgba(34,211,238,.45);color:#c8f6ff}
 .chip:nth-child(3n+2){border-color:rgba(255,94,168,.45);color:#ffd6ec}
 .chip:nth-child(3n){border-color:rgba(255,180,94,.45);color:#ffe6c2}
@@ -112,7 +111,8 @@ box-shadow:0 12px 34px rgba(0,0,0,.28);transition:.25s}
 .team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .dev{display:flex;align-items:center;gap:15px;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px 18px;transition:.25s}
 .dev:hover{transform:translateY(-5px);border-color:var(--a);box-shadow:0 18px 44px rgba(0,0,0,.4)}
-.av{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:21px;font-weight:900;color:#0b0d1a;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 8px 24px color-mix(in srgb,var(--a) 45%,transparent)}
+.av{width:56px;height:56px;flex:none;border-radius:17px;object-fit:cover;display:block;border:2px solid var(--a);background:#0d1020;box-shadow:0 10px 26px color-mix(in srgb,var(--a) 45%,transparent);transition:.25s}
+.dev:hover .av{transform:scale(1.07)}
 .dev .no{font-size:11px;letter-spacing:2px;color:var(--dim);font-weight:900}
 .dev .nm{font-size:17px;font-weight:900}
 .dev .rl{margin-left:auto;font-size:12px;color:var(--c);font-weight:800}
@@ -297,15 +297,15 @@ Spawnpoint Launcher</div>
 <div class="kicker">DEVELOPMENT TEAM / 开发团队</div><h2>写它的人</h2>
 <p class="lead">以下 9 位均为 Spawnpoint Launcher 的开发者，排名不分先后。</p>
 <div class="team">
-<div class="dev" style="--a:#7c5cff;--b:#22d3ee"><div class="av">深</div><div><div class="no">01</div><div class="nm">深林</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#ff5ea8;--b:#ffb45e"><div class="av">灰</div><div><div class="no">02</div><div class="nm">灰煜</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#4ade80;--b:#22d3ee"><div class="av">方</div><div><div class="no">03</div><div class="nm">方块匠</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#38bdf8;--b:#7c5cff"><div class="av">像</div><div><div class="no">04</div><div class="nm">像素手</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#fb7185;--b:#a78bfa"><div class="av">N</div><div><div class="no">05</div><div class="nm">Nexa</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#ffb45e;--b:#ff5ea8"><div class="av">K</div><div><div class="no">06</div><div class="nm">Kairo</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#22d3ee;--b:#4ade80"><div class="av">L</div><div><div class="no">07</div><div class="nm">Lumen</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#a78bfa;--b:#38bdf8"><div class="av">B</div><div><div class="no">08</div><div class="nm">ByteCraft</div></div><span class="rl">开发者</span></div>
-<div class="dev" style="--a:#f472b6;--b:#fbbf24"><div class="av">NM</div><div><div class="no">09</div><div class="nm">NexMineLumina</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#7c5cff;--b:#22d3ee"><img class="av" src="01.jpg" alt="深林"><div><div class="no">01</div><div class="nm">深林</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#ff5ea8;--b:#ffb45e"><img class="av" src="02.jpg" alt="灰煜"><div><div class="no">02</div><div class="nm">灰煜</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#4ade80;--b:#22d3ee"><img class="av" src="03.jpg" alt="方块匠"><div><div class="no">03</div><div class="nm">方块匠</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#38bdf8;--b:#7c5cff"><img class="av" src="04.jpg" alt="像素手"><div><div class="no">04</div><div class="nm">像素手</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#fb7185;--b:#a78bfa"><img class="av" src="05.jpg" alt="Nexa"><div><div class="no">05</div><div class="nm">Nexa</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#ffb45e;--b:#ff5ea8"><img class="av" src="06.jpg" alt="Kairo"><div><div class="no">06</div><div class="nm">Kairo</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#22d3ee;--b:#4ade80"><img class="av" src="07.jpg" alt="Lumen"><div><div class="no">07</div><div class="nm">Lumen</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#a78bfa;--b:#38bdf8"><img class="av" src="08.jpg" alt="ByteCraft"><div><div class="no">08</div><div class="nm">ByteCraft</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#f472b6;--b:#fbbf24"><img class="av" src="09.jpg" alt="NexMineLumina"><div><div class="no">09</div><div class="nm">NexMineLumina</div></div><span class="rl">开发者</span></div>
 </div>
 </section>
 
