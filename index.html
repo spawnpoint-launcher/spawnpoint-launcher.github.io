@@ -66,8 +66,16 @@ h2{font-size:clamp(27px,3.8vw,44px);margin:8px 0 10px;font-weight:900;letter-spa
 .env span:last-child{color:#fff;font-weight:700;word-break:break-all}
 .dl{border:1px solid var(--line);border-radius:30px;padding:44px;text-align:center;background:radial-gradient(700px 300px at 50% 0%,rgba(255,180,94,.22),transparent 70%),var(--card)}
 .dl .btn{font-size:20px;padding:20px 44px}
-.dl .subbtn{font-size:14px;padding:13px 26px;margin-top:14px}
-.note{color:var(--dim);font-size:13px;margin-top:20px;text-align:left;max-width:660px;margin-inline:auto}
+.dl .subbtn{font-size:14px;padding:13px 24px;margin:8px 6px 0}
+.srcgroup{max-width:720px;margin:26px auto 0;padding-top:22px;border-top:1px dashed var(--line);text-align:left}
+.srcgroup .st{font-size:14px;font-weight:900;color:#fff;letter-spacing:.5px;margin-bottom:6px}
+.srcgroup .sd{font-size:12.5px;color:var(--dim);margin:0 0 14px}
+.srcs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.src{display:block;text-decoration:none;color:#fff;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px 18px;font-weight:900;font-size:15px}
+.src span{display:block;font-size:11.5px;color:var(--dim);font-weight:600;margin-top:5px}
+.src:hover{border-color:var(--c);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.src.wait{opacity:.72}
+.note{color:var(--dim);font-size:13px;margin-top:22px;text-align:left;max-width:660px;margin-inline:auto}
 .note li{margin:6px 0}
 .team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .dev{display:flex;align-items:center;gap:15px;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px 18px}
@@ -88,8 +96,8 @@ h2{font-size:clamp(27px,3.8vw,44px);margin:8px 0 10px;font-weight:900;letter-spa
 .legal ul{color:var(--dim);font-size:13.5px;padding-left:20px;margin:8px 0}
 .legal strong{color:#fff}
 footer{border-top:1px solid var(--line);padding:30px 0 56px;color:var(--dim);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:60px}.grid{grid-template-columns:repeat(2,1fr)}.team{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.env span:first-child{width:120px}}
-@media(max-width:560px){.grid,.team{grid-template-columns:1fr}nav a{display:none}.env div{flex-direction:column;gap:2px}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:60px}.grid{grid-template-columns:repeat(2,1fr)}.team{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.srcs{grid-template-columns:repeat(2,1fr)}.env span:first-child{width:120px}}
+@media(max-width:560px){.grid,.team,.srcs{grid-template-columns:1fr}nav a{display:none}.env div{flex-direction:column;gap:2px}}
 </style>
 </head>
 <body>
@@ -219,12 +227,33 @@ Spawnpoint Launcher</div>
 
 <section id="dl">
 <div class="dl">
-<div class="kicker">DOWNLOAD / 下载</div><h2>拿走，解压，双击</h2>
-<p class="lead" style="margin-inline:auto">内测版 · 约 31 MB · 自带运行时，免安装、不用装 JDK。点大按钮直接开始存 zip。</p>
-<a class="btn main" href="https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/download/v0.1.0-beta.1/SpawnpointLauncher-0.1.0-win64.zip" download>⬇ 一键下载 Windows 版（zip）</a>
-<br><a class="btn ghost subbtn" href="https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/tag/v0.1.0-beta.1">直链转圈？去发行页手动下 →</a>
+<div class="kicker">DOWNLOAD / 下载</div>
+<h2>选一条线路，拿走就开</h2>
+<p class="lead" style="margin-inline:auto">内测版 · 约 31 MB · 自带运行时，免安装、不用装 JDK。官网线路直接存 zip，网盘线路跳转网盘页面转存后下，跟 PCL2 一样自己挑。</p>
+
+<div class="srcgroup">
+<div class="st">A · 官网 / 加速线路（推荐，点了直接出下载条）</div>
+<div class="sd">不打开新网页；哪条转圈就换下一条，包名都是 SpawnpointLauncher-0.1.0-win64.zip。</div>
+<a class="btn main" href="https://ghfast.top/https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/download/v0.1.0-beta.1/SpawnpointLauncher-0.1.0-win64.zip" download>⬇ 官网下载 · 线路 ①</a>
+<br>
+<a class="btn ghost subbtn" href="https://gh-proxy.com/https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/download/v0.1.0-beta.1/SpawnpointLauncher-0.1.0-win64.zip" download>线路 ②</a>
+<a class="btn ghost subbtn" href="https://ghproxy.net/https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/download/v0.1.0-beta.1/SpawnpointLauncher-0.1.0-win64.zip" download>线路 ③</a>
+<a class="btn ghost subbtn" href="https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/download/v0.1.0-beta.1/SpawnpointLauncher-0.1.0-win64.zip" download>官方原链</a>
+<a class="btn ghost subbtn" href="https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/tag/v0.1.0-beta.1">都转圈？去发行页 →</a>
+</div>
+
+<div class="srcgroup">
+<div class="st">B · 网盘线路（点击跳转网盘页面，转存后下载）</div>
+<div class="sd">迅雷、夸克已接入；百度网盘链接发我后补齐第三张。</div>
+<div class="srcs">
+<a class="src" href="https://pan.xunlei.com/s/VP7g9qM8JHnOxtcT2rMA0ATXA1?pwd=va9r" target="_blank" rel="noopener">⚡ 迅雷网盘<span>提取码 va9r · 转存后下载</span></a>
+<a class="src" href="https://pan.quark.cn/s/67a3e1aa9b1f" target="_blank" rel="noopener">🟣 夸克网盘<span>点击跳转 · 转存后下载</span></a>
+<a class="src wait" href="#dl">🔵 百度网盘<span>待填链接 · 发我后补</span></a>
+</div>
+</div>
+
 <ul class="note">
-<li>大按钮点了就存 <code>SpawnpointLauncher-0.1.0-win64.zip</code>；转圈 / 404 就用下面小按钮，去「资产」里点同名 zip。</li>
+<li>A 组点了浏览器底部出下载条；若出现错误页，换 ② / ③ / 原链，或去发行页「资产」里点同名 zip。</li>
 <li>发行页里两个「源代码」是 GitHub 自动附的代码包，<b style="color:#fff">不是程序，别点那俩</b>。</li>
 <li>解压后请<b style="color:#fff">把整个文件夹留在一起</b>，别单独把 exe 拖到桌面。</li>
 <li>暂无代码签名，Windows 若拦截：点「更多信息」→「仍要运行」。</li>
@@ -252,7 +281,7 @@ Spawnpoint Launcher</div>
 <section>
 <div class="kicker">GET STARTED / 三步上手</div><h2>从下载到进游戏</h2>
 <div class="steps">
-<div class="step"><h3>下载 zip</h3><p>点官网大按钮直接存包，约 31 MB。</p></div>
+<div class="step"><h3>选线路下 zip</h3><p>官网直链或网盘任选一条，约 31 MB。</p></div>
 <div class="step"><h3>完整解压</h3><p>解压出 SpawnpointLauncher 文件夹，别拆散里面的文件。</p></div>
 <div class="step"><h3>双击 exe</h3><p>自带运行时，不装 JDK、不改环境变量，直接开。</p></div>
 </div>
@@ -263,10 +292,11 @@ Spawnpoint Launcher</div>
 <div class="faq"><b>要装 Java 吗？</b><p>不用。包里自带运行时，解压即用，也不用配环境变量。</p></div>
 <div class="faq"><b>Windows 提示「未知发布者」？</b><p>内测版没做代码签名。点「更多信息 → 仍要运行」即可，不是病毒。</p></div>
 <div class="faq"><b>把 exe 单独拖到桌面，打开报错？</b><p>exe 要跟同目录的运行文件待在一起。删掉那个单独副本，从完整文件夹里右键「发送到 → 桌面快捷方式」就行。</p></div>
+<div class="faq"><b>官网线路一直转圈？</b><p>换 ② / ③ 备用线路，或直接用 B 组网盘；网盘线路不依赖 GitHub 下载域名。</p></div>
 <div class="faq"><b>版本页显示「离线清单」，预览版 / 远古版不见了？</b><p>那是当时没拉到在线版本表，自动退回了本地清单，不是功能被删。网络恢复后重开一次，分类就全回来。</p></div>
 <div class="faq"><b>点「检查更新」显示无更新？</b><p>说明当前已是最新，或更新清单暂时没拉到，重开一次就好，不影响玩。</p></div>
 <div class="faq"><b>收费吗？有赞助门槛吗？</b><p>完全免费，没有赞助墙、没有功能锁，谁都能直接下。</p></div>
-<div class="faq"><b>发行页里那两个「源代码」是什么？</b><p>GitHub 自动附的代码压缩包，给看代码用的，不是程序。要玩就点上面那个 win64 的 zip。</p></div>
+<div class="faq"><b>发行页里那两个「源代码」是什么？</b><p>GitHub 自动附的代码压缩包，给看代码用的，不是程序。要玩就点 win64 的 zip。</p></div>
 </section>
 
 <section id="legal">
