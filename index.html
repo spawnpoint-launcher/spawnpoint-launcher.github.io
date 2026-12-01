@@ -159,16 +159,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 56px;color:var(--dim);fon
 
 /* ===== 视觉增强 v2：色彩克制 / 大字流光 / 小字恒定 / 全元素微动 ===== */
 :root{--i:#6366f1;--t:#2dd4bf;--r:#fb7185;--o:#fb923c}
-
-/* 背景：两颗极慢、极淡的柔光 */
 body{position:relative}
 body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:-1;border-radius:50%;filter:blur(110px);opacity:.26;mix-blend-mode:screen}
 body::before{width:520px;height:520px;left:-140px;top:16%;background:radial-gradient(circle,#7c5cff,#22d3ee 55%,transparent 72%);animation:orb1 30s ease-in-out infinite alternate}
 body::after{width:460px;height:460px;right:-130px;bottom:6%;background:radial-gradient(circle,#ff5ea8,#ffb45e 55%,transparent 72%);animation:orb2 34s ease-in-out infinite alternate}
 @keyframes orb1{to{transform:translate(55px,38px) scale(1.05)}}
 @keyframes orb2{to{transform:translate(-48px,-34px) scale(1.06)}}
-
-/* 微动：位移一律 ≤7px、缩放 ≤3%，不闪不跳 */
 @keyframes hueflow{to{background-position:200% 0}}
 @keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 @keyframes pop{0%{opacity:0;transform:scale(.975) translateY(5px)}100%{opacity:1;transform:none}}
@@ -179,24 +175,16 @@ body::after{width:460px;height:460px;right:-130px;bottom:6%;background:radial-gr
 @keyframes marquee{to{transform:translateX(-50%)}}
 @keyframes nodePulse{0%,100%{box-shadow:0 0 0 0 rgba(34,211,238,.35)}50%{box-shadow:0 0 0 4px rgba(34,211,238,0)}}
 @keyframes pg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-
-/* 重定义头像三帧：幅度收到最小 */
 @keyframes popIn{0%{opacity:0;transform:scale(.975) translateY(4px)}100%{opacity:1;transform:none}}
 @keyframes jelly{0%{transform:scale(1,1)}30%{transform:scale(1.03,.985)}60%{transform:scale(.99,1.012)}100%{transform:scale(1,1)}}
 @keyframes bloom{0%,100%{box-shadow:0 8px 20px color-mix(in srgb,var(--a) 32%,transparent)}50%{box-shadow:0 10px 24px color-mix(in srgb,var(--a) 44%,transparent),0 0 8px 1px color-mix(in srgb,var(--b) 18%,transparent)}}
-
-/* 滚动进度细线：纯 CSS，不支持就整条隐藏 */
 .progress{display:none;position:fixed;top:0;left:0;right:0;height:2px;z-index:70;transform-origin:0 50%;background:linear-gradient(90deg,var(--c),var(--p),var(--k));opacity:.75}
 @supports (animation-timeline: scroll()){
  .progress{display:block;animation:pg linear both;animation-timeline:scroll(root block)}
 }
-
-/* 顶栏：一条静态彩线 + 一条慢速流光 */
 nav::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,var(--g),var(--gr),var(--t),var(--c),var(--k),var(--p));opacity:.5}
 nav::after{animation-duration:18s;opacity:.55}
 nav a{animation:rise .5s both}
-
-/* 大字：只有 h1 / h2 缓慢流光；小字一律恒定色 */
 h1,h2,.lead{text-wrap:balance}
 h1{background-size:200% 100%;animation:hueflow 15s linear infinite}
 h2{background:linear-gradient(90deg,#eef2ff,var(--c),var(--p),var(--k),#eef2ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hueflow 18s linear infinite}
@@ -206,18 +194,13 @@ h2{background:linear-gradient(90deg,#eef2ff,var(--c),var(--p),var(--k),#eef2ff);
 .lead{animation:rise .55s both}
 .no,.stat b{font-variant-numeric:tabular-nums}
 .stat b{background-size:200% 100%}
-/* 小字改为恒定单色，不再渐变、不再流动 */
 .dev .nm{background:none;background-clip:border-box;-webkit-text-fill-color:#fff;color:#fff}
 .dev .no{background:none;background-clip:border-box;-webkit-text-fill-color:var(--dim);color:var(--dim)}
-
-/* 徽章 / 按钮：扫光放慢变淡，光晕只轻微呼吸 */
 .badge{animation:pop .45s both}
 .badge:nth-child(2){animation:pop .45s both,floaty 4.5s ease-in-out infinite .6s}
 .btn.main{position:relative;overflow:hidden;animation:softGlow 5s ease-in-out infinite}
 .btn.main::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-16deg);animation:shine 7s ease-in-out infinite}
 .btn:hover{transform:translateY(-2px) scale(1.008)}
-
-/* 各块：全部有入场，但只动一点点 */
 .mock .row{animation:slideIn .45s both}
 .stat{animation:pop .5s both}
 .stat:hover{border-color:var(--s1);box-shadow:0 12px 30px color-mix(in srgb,var(--s1) 20%,transparent);transform:translateY(-2px)}
@@ -243,15 +226,11 @@ h2{background:linear-gradient(90deg,#eef2ff,var(--c),var(--p),var(--k),#eef2ff);
 .step{animation:pop .5s both}
 .faq{animation:slideIn .5s both;transition:.3s}
 .faq:hover{border-left-width:6px;box-shadow:0 10px 26px rgba(255,180,94,.12)}
-
-/* 公告：深色玻璃 + 静态彩边，慢速平移，不再整条彩虹闪 */
 .notice{position:relative;overflow:hidden;background:rgba(12,14,30,.92);border-bottom:1px solid var(--line);color:#dbe2f5;font-weight:800;font-size:12.5px;letter-spacing:.4px}
 .notice::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--c),var(--p),var(--k),var(--g),var(--gr));opacity:.7}
 .notice .track{display:flex;white-space:nowrap;width:max-content;padding:9px 0;animation:marquee 42s linear infinite}
 .notice .track span{padding:0 34px}
 .notice .track span:first-child{color:var(--c)}
-
-/* 新增模块：文件信息 / 时间线 / 社区，全部微动 */
 .infos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .info{border:1px solid var(--line);border-radius:18px;padding:20px;background:radial-gradient(260px 150px at 0 0,color-mix(in srgb,var(--a) 22%,transparent),transparent 70%),var(--card);animation:pop .5s both;transition:.3s}
 .info:hover{transform:translateY(-3px);border-color:var(--a);box-shadow:0 14px 34px color-mix(in srgb,var(--a) 22%,transparent)}
@@ -273,28 +252,69 @@ h2{background:linear-gradient(90deg,#eef2ff,var(--c),var(--p),var(--k),#eef2ff);
 .cm b{display:block;font-size:18px;margin-top:10px;font-weight:900}
 .cm > span:not(.e):not(.go){font-size:13px;color:var(--dim)}
 .cm .go{position:absolute;right:22px;bottom:18px;font-size:12px;font-weight:900;color:var(--c)}
-
-/* 回到顶部：静态虚线环，不再转 */
 .totop{position:fixed;right:22px;bottom:22px;z-index:60;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:22px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--p),var(--k));box-shadow:0 12px 30px rgba(124,92,255,.45);transition:.3s}
 .totop::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px dashed rgba(34,211,238,.45)}
 .totop:hover{transform:scale(1.08)}
-
-/* 页脚四列静态导航：小字恒色，hover 只加下划线 */
 footer{display:block;border-top:1px solid var(--line);padding:26px 0 46px;color:var(--dim);font-size:13px;animation:rise .6s both}
 .fnav{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:22px}
 .fnav b{display:block;color:#fff;font-size:12.5px;font-weight:900;letter-spacing:1px;margin-bottom:9px}
 .fnav a{display:block;color:var(--dim);text-decoration:none;font-size:12.5px;padding:3px 0;transition:.2s}
 .fnav a:hover{text-decoration:underline;text-underline-offset:3px}
 .fbar{border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-
-/* 错峰：每块子元素轻微先后，不叠加大位移 */
 :is(.stats,.grid,.srcs,.steps,.infos,.comm,.timeline,.env,.badges,.chips,.toc,.srcgroup,.mock,.group,#faq,#dl,#check,#log,#fileinfo,#community,#legal)>*{animation-delay:.05s}
 :is(.stats,.grid,.srcs,.steps,.infos,.comm,.timeline,.env,.badges,.chips,.toc,.srcgroup,.mock,.group,#faq,#dl,#check,#log,#fileinfo,#community,#legal)>:nth-child(2n){animation-delay:.1s}
 :is(.stats,.grid,.srcs,.steps,.infos,.comm,.timeline,.env,.badges,.chips,.toc,.srcgroup,.mock,.group,#faq,#dl,#check,#log,#fileinfo,#community,#legal)>:nth-child(3n){animation-delay:.15s}
 :is(.stats,.grid,.srcs,.steps,.infos,.comm,.timeline,.env,.badges,.chips,.toc,.srcgroup,.mock,.group,#faq,#dl,#check,#log,#fileinfo,#community,#legal)>:nth-child(5n){animation-delay:.2s}
-
 @media(max-width:900px){.infos,.comm,.fnav{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.infos,.comm{grid-template-columns:1fr}.fnav{grid-template-columns:repeat(2,1fr)}.totop{right:14px;bottom:14px;width:48px;height:48px}}
+
+
+/* ===== v3：科技感背景 / 未签名说明 / 全量轻反馈 ===== */
+/* 背景：双层细网格 + 电路斜线 + 数据点阵，全静态极淡，不闪 */
+body{background-image:
+ linear-gradient(rgba(140,205,255,.05) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(140,205,255,.05) 1px,transparent 1px),
+ linear-gradient(rgba(140,205,255,.022) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(140,205,255,.022) 1px,transparent 1px),
+ repeating-linear-gradient(115deg,transparent 0 96px,rgba(34,211,238,.028) 96px 97px,transparent 97px 192px),
+ radial-gradient(circle,rgba(34,211,238,.12) 0 1.2px,transparent 1.8px),
+ radial-gradient(950px 640px at 6% -6%,rgba(124,92,255,.42),transparent 62%),
+ radial-gradient(860px 640px at 98% 4%,rgba(34,211,238,.30),transparent 62%),
+ radial-gradient(900px 700px at 50% 104%,rgba(255,94,168,.28),transparent 62%),
+ radial-gradient(600px 500px at 78% 62%,rgba(255,180,94,.16),transparent 66%);
+ background-size:46px 46px,46px 46px,9.2px 9.2px,9.2px 9.2px,100% 100%,120px 120px,auto,auto,auto,auto;
+ background-color:#080a17}
+/* 下载区：一层缓慢下移的扫描线 + 细网格，动作很轻 */
+.dl::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.5;
+ background-image:
+  linear-gradient(rgba(150,215,255,.06) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(150,215,255,.06) 1px,transparent 1px),
+  linear-gradient(180deg,transparent 0%,rgba(34,211,238,.10) 46%,rgba(124,92,255,.06) 50%,transparent 54%);
+ background-size:30px 30px,30px 30px,100% 260px;
+ background-position:0 0,0 0,0 -260px;
+ animation:scan 15s linear infinite}
+@keyframes scan{to{background-position:0 0,0 0,0 260px}}
+.dl>*{position:relative;z-index:1}
+/* 新增：未签名说明卡（深色玻璃、静态彩条、小字恒色） */
+.sig{display:flex;gap:14px;align-items:flex-start;text-align:left;max-width:740px;margin:22px auto 0;
+ border:1px solid var(--line);border-left:3px solid var(--c);border-radius:16px;padding:16px 20px;
+ background:rgba(10,14,30,.55);animation:rise .55s both;transition:transform .25s,box-shadow .25s,border-color .25s}
+.sig:hover{transform:translateY(-1px);border-color:rgba(34,211,238,.45);box-shadow:0 10px 26px rgba(34,211,238,.10)}
+.sig .e{font-size:21px;line-height:1.4;flex:none}
+.sig b{display:block;color:#fff;font-size:14.5px;font-weight:900;margin-bottom:4px}
+.sig p{color:var(--dim);font-size:13px;line-height:1.7;margin:0}
+/* 补齐动作反馈：幅度全 ≤2px，不改任何字色、不加闪烁 */
+.env div,.legal,.step,.srcgroup,.group>h3,.kicker,.totop,.cm .go,.tl .d{transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
+.env div:hover{background:rgba(34,211,238,.045)}
+.legal:hover{box-shadow:0 8px 24px rgba(34,211,238,.08)}
+.step:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.35)}
+.srcgroup:hover{border-top-color:rgba(34,211,238,.4)}
+.group>h3:hover{transform:translateX(2px)}
+.kicker:hover{opacity:.82}
+.notice:hover .track{animation-play-state:paused}
+.totop:hover{transform:scale(1.08)}
+.fnav a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){.sig{flex-direction:column;gap:8px}}
 
 </style>
 </head>
@@ -430,7 +450,15 @@ Spawnpoint Launcher</div>
 <section id="dl">
 <div class="dl">
 <div class="kicker">DOWNLOAD / 下载</div><h2>选一条线路，拿走就开</h2>
-<p class="lead" style="margin-inline:auto">内测版 · 约 31 MB · 自带运行时，免安装、不用装 JDK。官网线路直接存 zip，网盘线路跳转网盘页面转存后下，跟 PCL2 一样自己挑。</p>
+<p class="lead" style="margin-inline:auto">内测版 · 约 31 MB · 自带运行时，免安装、不用装 JDK。官网线路直接存 zip，网盘线路跳转网盘页面转存后下。</p>
+
+<div class="sig">
+<span class="e">🔒</span>
+<div>
+<b>关于「未知发布者」的说明</b>
+<p>我们是几个人凑的小团队，暂时买不起 Windows 代码签名证书，所以内测版没有数字签名。第一次打开若弹「未知发布者」或「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」即可，不是病毒，FAQ 里也写了同一件事。等以后有能力了会补上签名，先给各位添麻烦了。</p>
+</div>
+</div>
 
 <div class="srcgroup">
 <div class="st">A · 官网 / 加速线路（点了直接出下载条）</div>
