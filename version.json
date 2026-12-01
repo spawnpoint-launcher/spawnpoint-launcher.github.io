@@ -1,5 +1,17 @@
 {
-  "version": "0.1.0-beta.1",
-  "url": "https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/tag/v0.1.0-beta.1",
-  "note": "内测首版"
+  "version": "0.1.0-beta.2",
+  "channel": "stable",
+  "date": "2026-12-01",
+  "notice": "新版已就绪：下载提速、版本更全、模组显示与界面白屏修复",
+  "changelog": [
+    "下载提速：连接池前置、并发拉满 64",
+    "可选版本补全：正式 / 快照 / 远古全量",
+    "修复部分整合包模组不显示、自己加的模组看不到",
+    "修复内容区整块发白、卡片看不清"
+  ],
+  "package": {
+    "url": "https://ghfast.top/https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/download/v0.1.0-beta.1/SpawnpointLauncher-0.1.0-win64.zip",
+    "sha256": "",
+    "size": 0
+  }
 }
