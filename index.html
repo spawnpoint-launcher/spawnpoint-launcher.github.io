@@ -1,241 +1,675 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Spawnpoint Launcher · 免费 Minecraft 启动器</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spawnpoint Launcher · 官方主页</title>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  :root{
-    --bg:#0b1412; --bg2:#111d1a;
-    --glass:rgba(255,255,255,.045);
-    --line:rgba(120,230,200,.16);
-    --mint:#6fe3c4; --mint2:#39b89a;
-    --txt:#e8f4f0; --sub:#9db4ad; --warn:#f0c987;
-  }
-  body{
-    font-family:"WenQuanYi Micro Hei","Microsoft YaHei",system-ui,sans-serif;
-    background:
-      radial-gradient(900px 600px at 15% -10%,rgba(57,184,154,.18),transparent 60%),
-      radial-gradient(800px 700px at 95% 20%,rgba(80,140,220,.10),transparent 60%),
-      linear-gradient(160deg,var(--bg),var(--bg2) 60%,#0a1210);
-    color:var(--txt); line-height:1.7; min-height:100vh;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:920px;margin:0 auto;padding:28px 18px 70px}
-  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:38px}
-  .brand{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:700;letter-spacing:.3px}
-  .avatar{
-    width:38px;height:38px;border-radius:50%;flex:none;
-    background:linear-gradient(135deg,var(--mint),#2e7d6b);
-    box-shadow:0 0 18px rgba(111,227,196,.30);
-    display:grid;place-items:center;color:#08201a;font-size:17px;font-weight:900;
-    border:2px solid rgba(255,255,255,.18);
-  }
-  .badge{font-size:12px;color:var(--mint);border:1px solid var(--line);background:var(--glass);padding:5px 11px;border-radius:999px}
-  .card{
-    background:var(--glass);border:1px solid var(--line);border-radius:18px;
-    padding:24px 22px;margin-bottom:18px;
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  }
-  h1{font-size:30px;line-height:1.35;margin-bottom:12px;letter-spacing:.5px}
-  h2{font-size:18px;margin-bottom:14px;color:var(--mint)}
-  p{color:var(--sub);font-size:14.5px}
-  .lead{font-size:15.5px;color:var(--txt);opacity:.92}
-  .hero{background:linear-gradient(150deg,rgba(111,227,196,.09),rgba(255,255,255,.02));border-color:rgba(111,227,196,.28)}
-  .btn{
-    display:block;width:100%;text-align:center;text-decoration:none;
-    padding:15px 18px;border-radius:13px;font-size:16px;font-weight:700;
-    background:linear-gradient(135deg,var(--mint),var(--mint2));color:#06221b;
-    box-shadow:0 8px 28px rgba(57,184,154,.22);margin:18px 0 8px;
-  }
-  .btn:active{transform:translateY(1px)}
-  .size{text-align:center;font-size:12.5px;color:var(--sub);margin-bottom:16px}
-  .alts{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-  .alt{
-    display:block;text-align:center;text-decoration:none;font-size:13px;
-    color:var(--txt);background:rgba(255,255,255,.04);
-    border:1px solid var(--line);border-radius:11px;padding:11px 8px;
-  }
-  .alt.q{grid-column:1/-1;border-color:rgba(111,227,196,.34);color:var(--mint)}
-  .hint{font-size:12.5px;color:var(--sub);margin-top:12px;text-align:center}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .step{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:13px;padding:14px}
-  .step b{display:block;color:var(--mint);font-size:13px;margin-bottom:5px}
-  .step span{font-size:13px;color:var(--sub)}
-  .grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .f{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:13px;padding:13px}
-  .f b{display:block;font-size:13.5px;margin-bottom:4px}
-  .f span{font-size:12.3px;color:var(--sub)}
-  .f.hot{border-color:rgba(111,227,196,.4);background:rgba(111,227,196,.07)}
-  .faq details{border-bottom:1px solid var(--line);padding:11px 0}
-  .faq details:last-child{border-bottom:0}
-  .faq summary{cursor:pointer;font-size:14.5px;font-weight:600;list-style:none}
-  .faq summary::before{content:"＋";color:var(--mint);margin-right:8px}
-  .faq details[open] summary::before{content:"－"}
-  .faq p{margin-top:8px;font-size:13.5px;padding-left:20px}
-  .warnbar{
-    border:1px solid rgba(240,201,135,.3);background:rgba(240,201,135,.06);
-    border-radius:13px;padding:13px 15px;font-size:13.3px;color:var(--warn);margin-bottom:18px;
-  }
-  .afd{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-  .afd a{
-    text-decoration:none;color:#06221b;font-weight:700;font-size:14px;
-    background:linear-gradient(135deg,var(--mint),var(--mint2));
-    padding:10px 16px;border-radius:11px;white-space:nowrap;
-  }
-  .sp-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 12px}
-  .sp-name{font-size:17px;font-weight:700;color:var(--mint)}
-  code{background:rgba(0,0,0,.28);padding:1px 6px;border-radius:5px;font-size:12.5px;color:var(--mint)}
-  footer{text-align:center;color:var(--sub);font-size:12.3px;margin-top:30px;line-height:2}
-  footer a{color:var(--mint);text-decoration:none}
-  @media(max-width:640px){
-    .steps,.grid9{grid-template-columns:1fr}
-    .alts{grid-template-columns:1fr}
-    h1{font-size:25px}
-    .wrap{padding:20px 14px 55px}
-  }
+:root{--p:#7c5cff;--c:#22d3ee;--k:#ff5ea8;--g:#ffb45e;--gr:#4ade80;--ink:#f8f6ff;--dim:#c4cbe2;--card:rgba(255,255,255,.065);--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+[id]{scroll-margin-top:86px}
+body{margin:0;font-family:system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);line-height:1.75;
+background:
+linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px) 0 0/46px 46px,
+linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px) 0 0/46px 46px,
+radial-gradient(950px 640px at 6% -6%,rgba(124,92,255,.42),transparent 62%),
+radial-gradient(860px 640px at 98% 4%,rgba(34,211,238,.30),transparent 62%),
+radial-gradient(900px 700px at 50% 104%,rgba(255,94,168,.28),transparent 62%),
+radial-gradient(600px 500px at 78% 62%,rgba(255,180,94,.16),transparent 66%),
+#080a17;
+background-attachment:fixed}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:50;background:rgba(9,11,24,.9);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--c),var(--p),var(--k),var(--g),var(--gr),var(--c));background-size:200% 100%;animation:slide 9s linear infinite;opacity:.9}
+@keyframes slide{to{background-position:200% 0}}
+nav .wrap{display:flex;align-items:center;gap:16px;height:68px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:18px;letter-spacing:.4px;display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand .logo{width:34px;height:34px;display:block;filter:drop-shadow(0 0 10px rgba(34,211,238,.6))}
+nav a{color:var(--dim);text-decoration:none;font-size:13.5px;font-weight:700;transition:.2s}
+nav a:hover{color:#fff;text-shadow:0 0 16px var(--c)}
+.hero{padding:96px 0 70px;display:grid;grid-template-columns:1.15fr .85fr;gap:54px;align-items:center}
+.hero-logo{width:68px;height:68px;display:block;margin-bottom:16px;filter:drop-shadow(0 0 22px rgba(124,92,255,.65))}
+.hero h1{font-size:clamp(44px,7.2vw,86px);line-height:1.03;margin:18px 0 14px;font-weight:900;letter-spacing:-2.5px;
+background:linear-gradient(100deg,#fff 5%,var(--c) 30%,var(--p) 55%,var(--k) 78%,var(--g));
+-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(124,92,255,.35))}
+.hero .en{font-size:clamp(16px,2.2vw,24px);font-weight:900;letter-spacing:6px;color:var(--c);text-shadow:0 0 20px rgba(34,211,238,.5)}
+.hero p{color:var(--dim);font-size:17px;max-width:580px;margin:0}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 30px}
+.badge{border:1px solid var(--line);background:var(--card);padding:7px 16px;border-radius:999px;font-size:13px;font-weight:800}
+.badge.hot{background:linear-gradient(90deg,var(--g),var(--k));color:#17101f;border:0;box-shadow:0 8px 28px rgba(255,94,168,.35)}
+.badge.b2{border-color:rgba(34,211,238,.5);color:#bff4ff}
+.badge.b3{border-color:rgba(124,92,255,.55);color:#ded4ff}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:900;font-size:16px;padding:16px 30px;border-radius:16px;transition:.25s}
+.btn.main{background:linear-gradient(100deg,#22d3ee,#7c5cff 45%,#ff5ea8 82%,#ffb45e);color:#fff;box-shadow:0 16px 46px rgba(124,92,255,.5),0 0 0 1px rgba(255,255,255,.18) inset}
+.btn.ghost{border:1px solid var(--line);background:var(--card);color:#fff}
+.btn:hover{transform:translateY(-4px) scale(1.02)}
+.mock{position:relative;border-radius:26px;padding:20px;border:1px solid transparent;
+background:linear-gradient(160deg,rgba(20,18,42,.92),rgba(12,20,38,.92)) padding-box,
+linear-gradient(140deg,var(--c),var(--p) 45%,var(--k) 80%,var(--g)) border-box;
+box-shadow:0 34px 100px rgba(0,0,0,.6),0 0 60px rgba(124,92,255,.28)}
+.mock .bar{display:flex;gap:7px;margin-bottom:16px}.mock .bar i{width:11px;height:11px;border-radius:50%;display:block}
+.mock .row{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:13px;padding:11px 13px;margin:9px 0;font-size:13px}
+.mock .mlogo{width:26px;height:26px;flex:none;filter:drop-shadow(0 0 8px rgba(34,211,238,.6))}
+.mock .pill{margin-left:auto;font-size:11px;padding:3px 10px;border-radius:999px;background:linear-gradient(90deg,var(--gr),var(--c));color:#06210f;font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:0 0 80px}
+.stat{position:relative;overflow:hidden;text-align:center;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:22px 10px}
+.stat::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--s1),var(--s2))}
+.stat b{display:block;font-size:31px;font-weight:900;background:linear-gradient(90deg,var(--s1),var(--s2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:12px;color:var(--dim)}
+section{margin:0 0 74px}
+.kicker{font-size:12px;letter-spacing:4px;font-weight:900;color:var(--c);text-transform:uppercase;text-shadow:0 0 18px rgba(34,211,238,.4)}
+h2{font-size:clamp(28px,3.9vw,46px);margin:8px 0 10px;font-weight:900;letter-spacing:-1px}
+.lead{color:var(--dim);max-width:760px;margin:0 0 28px;font-size:15px}
+.toc{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 30px}
+.toc a{font-size:13px;font-weight:800;text-decoration:none;color:var(--dim);border:1px solid var(--line);background:var(--card);padding:8px 16px;border-radius:999px;transition:.2s}
+.toc a:hover{color:#fff;border-color:var(--c);background:rgba(34,211,238,.14);box-shadow:0 8px 24px rgba(34,211,238,.2)}
+.group{margin:0 0 30px}
+.group>h3{font-size:19px;font-weight:900;margin:0 0 15px;display:flex;align-items:center;gap:11px}
+.group>h3::before{content:"";width:6px;height:22px;border-radius:5px;background:linear-gradient(var(--c),var(--p),var(--k));box-shadow:0 0 18px rgba(124,92,255,.6)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;padding:22px;
+background:radial-gradient(340px 180px at 0 0,color-mix(in srgb,var(--a,var(--p)) 22%,transparent),transparent 70%),var(--card);transition:.28s}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--a,var(--p)),transparent)}
+.card:hover{border-color:var(--a,var(--p));box-shadow:0 20px 52px color-mix(in srgb,var(--a,var(--p)) 28%,transparent);transform:translateY(-5px)}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px;margin-bottom:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--a,var(--p)) 55%,transparent),transparent);border:1px solid var(--line)}
+.card h4{font-size:16px;margin:0 0 6px;font-weight:900}.card p{color:var(--dim);font-size:13.5px;margin:0}
+.feature{position:relative;overflow:hidden;border:1px solid transparent;border-radius:28px;padding:40px;
+background:linear-gradient(120deg,rgba(124,92,255,.2),rgba(255,94,168,.13),rgba(34,211,238,.1)) padding-box,
+linear-gradient(120deg,var(--p),var(--k),var(--c)) border-box;
+box-shadow:0 24px 70px rgba(124,92,255,.2)}
+.feature h2{font-size:clamp(25px,3.5vw,40px);background:linear-gradient(90deg,#fff,var(--c),var(--k));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}
+.chip{font-size:13px;font-weight:800;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+.chip:nth-child(3n+1){border-color:rgba(34,211,238,.45);color:#c8f6ff}
+.chip:nth-child(3n+2){border-color:rgba(255,94,168,.45);color:#ffd6ec}
+.chip:nth-child(3n){border-color:rgba(255,180,94,.45);color:#ffe6c2}
+.env{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
+.env div{display:flex;gap:16px;padding:12px 20px;border-bottom:1px solid var(--line);font-size:14px}
+.env div:last-child{border-bottom:0}
+.env span:first-child{width:170px;flex:none;color:var(--c);font-weight:800}
+.env span:last-child{color:#fff;font-weight:700;word-break:break-all}
+.dl{position:relative;overflow:hidden;border:1px solid transparent;border-radius:32px;padding:46px;text-align:center;
+background:radial-gradient(760px 320px at 50% -10%,rgba(255,180,94,.28),transparent 70%),linear-gradient(160deg,rgba(124,92,255,.14),rgba(34,211,238,.08)) padding-box,
+linear-gradient(140deg,var(--g),var(--k),var(--p),var(--c)) border-box;
+box-shadow:0 30px 90px rgba(124,92,255,.28)}
+.dl .btn{font-size:20px;padding:20px 44px}
+.dl .subbtn{font-size:14px;padding:13px 24px;margin:8px 6px 0}
+.srcgroup{max-width:740px;margin:28px auto 0;padding-top:24px;border-top:1px dashed rgba(255,255,255,.22);text-align:left}
+.srcgroup .st{font-size:14px;font-weight:900;color:#fff;letter-spacing:.5px;margin-bottom:6px}
+.srcgroup .sd{font-size:12.5px;color:var(--dim);margin:0 0 15px}
+.srcs{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.srcs.solo{grid-template-columns:1fr;max-width:460px;margin-inline:auto}
+.src{position:relative;overflow:hidden;display:block;text-decoration:none;color:#fff;border:1px solid transparent;border-radius:18px;padding:18px 18px 16px;font-weight:900;font-size:15px;
+background:linear-gradient(150deg,color-mix(in srgb,var(--n1) 22%,transparent),transparent 70%),var(--card) padding-box,
+linear-gradient(140deg,var(--n1),var(--n2)) border-box;
+box-shadow:0 12px 34px rgba(0,0,0,.28);transition:.25s}
+.src::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--n1),var(--n2))}
+.src span{display:block;font-size:11.5px;color:var(--dim);font-weight:700;margin-top:6px}
+.src:hover{transform:translateY(-5px);box-shadow:0 20px 48px color-mix(in srgb,var(--n1) 38%,transparent)}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dev{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:24px;padding:16px 18px;
+background:linear-gradient(125deg,color-mix(in srgb,var(--a) 20%,transparent),transparent 58%),var(--card);
+animation:popIn .62s cubic-bezier(.2,.8,.2,1.25) backwards;
+transition:transform .32s cubic-bezier(.2,.8,.2,1.3),box-shadow .32s,border-color .32s}
+.dev::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--a),var(--b),var(--c),transparent)}
+.dev:hover{transform:translateY(-4px) scale(1.01);border-color:var(--a);box-shadow:0 26px 60px color-mix(in srgb,var(--a) 38%,transparent)}
+.dev:nth-child(1){animation-delay:.04s}.dev:nth-child(2){animation-delay:.10s}.dev:nth-child(3){animation-delay:.16s}
+.dev:nth-child(4){animation-delay:.22s}.dev:nth-child(5){animation-delay:.28s}.dev:nth-child(6){animation-delay:.34s}
+.dev:nth-child(7){animation-delay:.40s}.dev:nth-child(8){animation-delay:.46s}.dev:nth-child(9){animation-delay:.52s}
+:root{--sprite:url(data:image/webp;base64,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)}
+.av1{--pos:0% 0%}
+.av2{--pos:50% 0%}
+.av3{--pos:100% 0%}
+.av4{--pos:0% 50%}
+.av5{--pos:50% 50%}
+.av6{--pos:100% 50%}
+.av7{--pos:0% 100%}
+.av8{--pos:50% 100%}
+.av9{--pos:100% 100%}
+.av{position:relative;width:64px;height:64px;flex:none;border-radius:50%;padding:3px;
+background:conic-gradient(from 210deg,var(--a),var(--b),var(--c),var(--a));
+animation:bloom 3.4s ease-in-out infinite}
+.av::before{content:attr(data-fallback);position:absolute;inset:3px;border-radius:50%;display:grid;place-items:center;
+font-size:25px;font-weight:900;color:#0b0d1a;background:linear-gradient(140deg,var(--a),var(--b));z-index:0}
+.av::after{content:"";position:absolute;inset:3px;border-radius:50%;z-index:1;
+background-image:var(--sprite);background-size:300% 300%;background-position:var(--pos,0% 0%);
+box-shadow:inset 0 0 0 2px rgba(255,255,255,.24)}
+.dev:hover .av{animation:jelly .6s cubic-bezier(.22,.7,.24,1.25),bloom 3.4s ease-in-out infinite}
+@keyframes popIn{0%{transform:scale(.9) translateY(6px)}60%{transform:scale(1.02) translateY(-1px)}100%{transform:scale(1) translateY(0)}}
+@keyframes jelly{0%{transform:scale(1,1)}25%{transform:scale(1.07,.95)}50%{transform:scale(.97,1.03)}75%{transform:scale(1.02,.99)}100%{transform:scale(1,1)}}
+@keyframes bloom{0%,100%{box-shadow:0 10px 28px color-mix(in srgb,var(--a) 45%,transparent),0 0 0 0 color-mix(in srgb,var(--b) 30%,transparent)}50%{box-shadow:0 12px 30px color-mix(in srgb,var(--a) 55%,transparent),0 0 12px 2px color-mix(in srgb,var(--b) 26%,transparent)}}
+.dev .no{font-size:11px;letter-spacing:2px;font-weight:900;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dev .nm{font-size:18px;font-weight:900;background:linear-gradient(90deg,#fff 20%,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dev .rl{margin-left:auto;font-size:11.5px;font-weight:900;padding:5px 12px;border-radius:999px;color:#fff;background:linear-gradient(100deg,var(--a),var(--b));box-shadow:0 6px 18px color-mix(in srgb,var(--a) 45%,transparent);white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--card)}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:block;font-size:30px;font-weight:900;background:linear-gradient(90deg,var(--c),var(--k));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.step h3{margin:0 0 6px;font-size:16px}.step p{color:var(--dim);font-size:13.5px;margin:0}
+.faq{border:1px solid var(--line);border-left:4px solid var(--g);border-radius:18px;padding:16px 22px;background:var(--card);margin:10px 0}
+.faq b{color:var(--g);font-size:15px}.faq p{margin:6px 0 0;color:var(--dim);font-size:13.5px}
+.legal{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:18px;padding:24px 28px;background:linear-gradient(120deg,rgba(34,211,238,.08),var(--card))}
+.legal h3{font-size:17px;margin:0 0 10px;font-weight:900;color:#fff}
+.legal p{color:var(--dim);font-size:13.5px;margin:8px 0}
+.legal ul{color:var(--dim);font-size:13.5px;padding-left:20px;margin:8px 0}
+.legal strong{color:#fff}
+footer{border-top:1px solid var(--line);padding:30px 0 56px;color:var(--dim);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:64px}.grid{grid-template-columns:repeat(2,1fr)}.team{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.srcs{grid-template-columns:repeat(2,1fr)}.env span:first-child{width:120px}}
+@media(max-width:560px){.grid,.team,.srcs{grid-template-columns:1fr}nav a{display:none}.env div{flex-direction:column;gap:2px}.dl{padding:32px 20px}}
+
+
+/* ===== 视觉增强 v2：色彩克制 / 大字流光 / 小字恒定 / 全元素微动 ===== */
+:root{--i:#6366f1;--t:#2dd4bf;--r:#fb7185;--o:#fb923c}
+body{position:relative}
+body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:-1;border-radius:50%;filter:blur(110px);opacity:.26;mix-blend-mode:screen}
+body::before{width:520px;height:520px;left:-140px;top:16%;background:radial-gradient(circle,#7c5cff,#22d3ee 55%,transparent 72%);animation:orb1 30s ease-in-out infinite alternate}
+body::after{width:460px;height:460px;right:-130px;bottom:6%;background:radial-gradient(circle,#ff5ea8,#ffb45e 55%,transparent 72%);animation:orb2 34s ease-in-out infinite alternate}
+@keyframes orb1{to{transform:translate(55px,38px) scale(1.05)}}
+@keyframes orb2{to{transform:translate(-48px,-34px) scale(1.06)}}
+@keyframes hueflow{to{background-position:200% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.975) translateY(5px)}100%{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-7px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes shine{0%{left:-60%}60%,100%{left:135%}}
+@keyframes softGlow{0%,100%{box-shadow:0 14px 40px rgba(124,92,255,.42),0 0 0 1px rgba(255,255,255,.14) inset}50%{box-shadow:0 16px 46px rgba(124,92,255,.5),0 0 0 1px rgba(255,255,255,.18) inset,0 0 10px 2px rgba(34,211,238,.16)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes nodePulse{0%,100%{box-shadow:0 0 0 0 rgba(34,211,238,.35)}50%{box-shadow:0 0 0 4px rgba(34,211,238,0)}}
+@keyframes pg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes popIn{0%{opacity:0;transform:scale(.975) translateY(4px)}100%{opacity:1;transform:none}}
+@keyframes jelly{0%{transform:scale(1,1)}30%{transform:scale(1.03,.985)}60%{transform:scale(.99,1.012)}100%{transform:scale(1,1)}}
+@keyframes bloom{0%,100%{box-shadow:0 8px 20px color-mix(in srgb,var(--a) 32%,transparent)}50%{box-shadow:0 10px 24px color-mix(in srgb,var(--a) 44%,transparent),0 0 8px 1px color-mix(in srgb,var(--b) 18%,transparent)}}
+.progress{display:none;position:fixed;top:0;left:0;right:0;height:2px;z-index:70;transform-origin:0 50%;background:linear-gradient(90deg,var(--c),var(--p),var(--k));opacity:.75}
+@supports (animation-timeline: scroll()){
+ .progress{display:block;animation:pg linear both;animation-timeline:scroll(root block)}
+}
+nav::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,var(--g),var(--gr),var(--t),var(--c),var(--k),var(--p));opacity:.5}
+nav::after{animation-duration:18s;opacity:.55}
+nav a{animation:rise .5s both}
+h1,h2,.lead{text-wrap:balance}
+h1{background-size:200% 100%;animation:hueflow 15s linear infinite}
+h2{background:linear-gradient(90deg,#eef2ff,var(--c),var(--p),var(--k),#eef2ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hueflow 18s linear infinite}
+.feature h2{background-size:200% 100%;animation:hueflow 15s linear infinite}
+.kicker{color:var(--c);animation:rise .5s both}
+.kicker::before{content:"";display:inline-block;width:14px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--c),var(--p),var(--k));vertical-align:middle;margin-right:9px}
+.lead{animation:rise .55s both}
+.no,.stat b{font-variant-numeric:tabular-nums}
+.stat b{background-size:200% 100%}
+.dev .nm{background:none;background-clip:border-box;-webkit-text-fill-color:#fff;color:#fff}
+.dev .no{background:none;background-clip:border-box;-webkit-text-fill-color:var(--dim);color:var(--dim)}
+.badge{animation:pop .45s both}
+.badge:nth-child(2){animation:pop .45s both,floaty 4.5s ease-in-out infinite .6s}
+.btn.main{position:relative;overflow:hidden;animation:softGlow 5s ease-in-out infinite}
+.btn.main::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-16deg);animation:shine 7s ease-in-out infinite}
+.btn:hover{transform:translateY(-2px) scale(1.008)}
+.mock .row{animation:slideIn .45s both}
+.stat{animation:pop .5s both}
+.stat:hover{border-color:var(--s1);box-shadow:0 12px 30px color-mix(in srgb,var(--s1) 20%,transparent);transform:translateY(-2px)}
+.toc a{animation:pop .45s both}
+.card{animation:pop .5s both}
+.card:hover{transform:translateY(-3px)}
+.card::before{background:linear-gradient(90deg,var(--a,var(--p)),var(--c),var(--k),var(--t),transparent);background-size:200% 100%;animation:hueflow 14s linear infinite;opacity:.7}
+.ico{transition:.3s}
+.card:hover .ico{transform:rotate(-3deg) scale(1.05)}
+.group>h3{animation:slideIn .5s both}
+.chip{animation:pop .45s both;transition:.25s}
+.chip:hover{transform:translateY(-2px);background:rgba(255,255,255,.1)}
+.feature{animation:rise .6s both}
+.env div{animation:slideIn .45s both}
+.dl{animation:rise .6s both}
+.srcgroup{animation:rise .55s both}
+.src{animation:pop .5s both}
+.src:hover{transform:translateY(-3px)}
+.src::before{background:linear-gradient(90deg,var(--n1),var(--n2),var(--c),var(--k),var(--n1));background-size:200% 100%;animation:hueflow 14s linear infinite;opacity:.7}
+.dev{animation:popIn .55s cubic-bezier(.2,.8,.2,1.12) both}
+.dev:hover{transform:translateY(-2px) scale(1.006)}
+.av{animation:bloom 4.5s ease-in-out infinite}
+.step{animation:pop .5s both}
+.faq{animation:slideIn .5s both;transition:.3s}
+.faq:hover{border-left-width:6px;box-shadow:0 10px 26px rgba(255,180,94,.12)}
+.notice{position:relative;overflow:hidden;background:rgba(12,14,30,.92);border-bottom:1px solid var(--line);color:#dbe2f5;font-weight:800;font-size:12.5px;letter-spacing:.4px}
+.notice::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--c),var(--p),var(--k),var(--g),var(--gr));opacity:.7}
+.notice .track{display:flex;white-space:nowrap;width:max-content;padding:9px 0;animation:marquee 42s linear infinite}
+.notice .track span{padding:0 34px}
+.notice .track span:first-child{color:var(--c)}
+.infos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.info{border:1px solid var(--line);border-radius:18px;padding:20px;background:radial-gradient(260px 150px at 0 0,color-mix(in srgb,var(--a) 22%,transparent),transparent 70%),var(--card);animation:pop .5s both;transition:.3s}
+.info:hover{transform:translateY(-3px);border-color:var(--a);box-shadow:0 14px 34px color-mix(in srgb,var(--a) 22%,transparent)}
+.info .e{font-size:26px;display:block;animation:rise .5s both}
+.info b{display:block;font-size:14.5px;color:#fff;margin-top:9px;word-break:break-all}
+.info span:last-child{font-size:12.5px;color:var(--dim)}
+.timeline{position:relative;margin-top:20px;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(var(--c),var(--p),var(--k),var(--g),var(--t));background-size:100% 200%;animation:hueflow 14s linear infinite;opacity:.6}
+.tl{position:relative;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px 20px;margin:12px 0;animation:slideIn .5s both;transition:.3s}
+.tl:hover{transform:translateX(3px);border-color:var(--c);box-shadow:0 10px 26px rgba(34,211,238,.12)}
+.tl::before{content:"";position:absolute;left:-27px;top:22px;width:13px;height:13px;border-radius:50%;background:linear-gradient(135deg,var(--c),var(--p));border:2px solid #0b0d1a;animation:nodePulse 3.6s ease-in-out infinite}
+.tl .d{font-size:11.5px;letter-spacing:2px;color:var(--c);font-weight:900}
+.tl b{color:#fff;font-size:15px}
+.tl p{color:var(--dim);font-size:13.5px;margin:6px 0 0}
+.comm{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cm{position:relative;overflow:hidden;color:#fff;border:1px solid transparent;border-radius:22px;padding:26px 26px 46px;background:linear-gradient(140deg,color-mix(in srgb,var(--a) 20%,transparent),transparent 70%),var(--card) padding-box,linear-gradient(140deg,var(--a),var(--b)) border-box;animation:pop .5s both;transition:.3s}
+.cm:hover{transform:translateY(-3px) scale(1.006);box-shadow:0 16px 38px color-mix(in srgb,var(--a) 26%,transparent)}
+.cm .e{font-size:29px;display:block;animation:rise .5s both}
+.cm b{display:block;font-size:18px;margin-top:10px;font-weight:900}
+.cm > span:not(.e):not(.go){font-size:13px;color:var(--dim)}
+.cm .go{position:absolute;right:22px;bottom:18px;font-size:12px;font-weight:900;color:var(--c)}
+.totop{position:fixed;right:22px;bottom:22px;z-index:60;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:22px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--p),var(--k));box-shadow:0 12px 30px rgba(124,92,255,.45);transition:.3s}
+.totop::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px dashed rgba(34,211,238,.45)}
+.totop:hover{transform:scale(1.08)}
+footer{display:block;border-top:1px solid var(--line);padding:26px 0 46px;color:var(--dim);font-size:13px;animation:rise .6s both}
+.fnav{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:22px}
+.fnav b{display:block;color:#fff;font-size:12.5px;font-weight:900;letter-spacing:1px;margin-bottom:9px}
+.fnav a{display:block;color:var(--dim);text-decoration:none;font-size:12.5px;padding:3px 0;transition:.2s}
+.fnav a:hover{text-decoration:underline;text-underline-offset:3px}
+.fbar{border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+:is(.stats,.grid,.srcs,.steps,.infos,.comm,.timeline,.env,.badges,.chips,.toc,.srcgroup,.mock,.group,#faq,#dl,#check,#log,#fileinfo,#community,#legal)>*{animation-delay:.05s}
+:is(.stats,.grid,.srcs,.steps,.infos,.comm,.timeline,.env,.badges,.chips,.toc,.srcgroup,.mock,.group,#faq,#dl,#check,#log,#fileinfo,#community,#legal)>:nth-child(2n){animation-delay:.1s}
+:is(.stats,.grid,.srcs,.steps,.infos,.comm,.timeline,.env,.badges,.chips,.toc,.srcgroup,.mock,.group,#faq,#dl,#check,#log,#fileinfo,#community,#legal)>:nth-child(3n){animation-delay:.15s}
+:is(.stats,.grid,.srcs,.steps,.infos,.comm,.timeline,.env,.badges,.chips,.toc,.srcgroup,.mock,.group,#faq,#dl,#check,#log,#fileinfo,#community,#legal)>:nth-child(5n){animation-delay:.2s}
+@media(max-width:900px){.infos,.comm,.fnav{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.infos,.comm{grid-template-columns:1fr}.fnav{grid-template-columns:repeat(2,1fr)}.totop{right:14px;bottom:14px;width:48px;height:48px}}
+
+
+/* ===== v3：科技感背景 / 未签名说明 / 全量轻反馈 ===== */
+/* 背景：双层细网格 + 电路斜线 + 数据点阵，全静态极淡，不闪 */
+body{background-image:
+ linear-gradient(rgba(140,205,255,.05) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(140,205,255,.05) 1px,transparent 1px),
+ linear-gradient(rgba(140,205,255,.022) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(140,205,255,.022) 1px,transparent 1px),
+ repeating-linear-gradient(115deg,transparent 0 96px,rgba(34,211,238,.028) 96px 97px,transparent 97px 192px),
+ radial-gradient(circle,rgba(34,211,238,.12) 0 1.2px,transparent 1.8px),
+ radial-gradient(950px 640px at 6% -6%,rgba(124,92,255,.42),transparent 62%),
+ radial-gradient(860px 640px at 98% 4%,rgba(34,211,238,.30),transparent 62%),
+ radial-gradient(900px 700px at 50% 104%,rgba(255,94,168,.28),transparent 62%),
+ radial-gradient(600px 500px at 78% 62%,rgba(255,180,94,.16),transparent 66%);
+ background-size:46px 46px,46px 46px,9.2px 9.2px,9.2px 9.2px,100% 100%,120px 120px,auto,auto,auto,auto;
+ background-color:#080a17}
+/* 下载区：一层缓慢下移的扫描线 + 细网格，动作很轻 */
+.dl::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.5;
+ background-image:
+  linear-gradient(rgba(150,215,255,.06) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(150,215,255,.06) 1px,transparent 1px),
+  linear-gradient(180deg,transparent 0%,rgba(34,211,238,.10) 46%,rgba(124,92,255,.06) 50%,transparent 54%);
+ background-size:30px 30px,30px 30px,100% 260px;
+ background-position:0 0,0 0,0 -260px;
+ animation:scan 15s linear infinite}
+@keyframes scan{to{background-position:0 0,0 0,0 260px}}
+.dl>*{position:relative;z-index:1}
+/* 新增：未签名说明卡（深色玻璃、静态彩条、小字恒色） */
+.sig{display:flex;gap:14px;align-items:flex-start;text-align:left;max-width:740px;margin:22px auto 0;
+ border:1px solid var(--line);border-left:3px solid var(--c);border-radius:16px;padding:16px 20px;
+ background:rgba(10,14,30,.55);animation:rise .55s both;transition:transform .25s,box-shadow .25s,border-color .25s}
+.sig:hover{transform:translateY(-1px);border-color:rgba(34,211,238,.45);box-shadow:0 10px 26px rgba(34,211,238,.10)}
+.sig .e{font-size:21px;line-height:1.4;flex:none}
+.sig b{display:block;color:#fff;font-size:14.5px;font-weight:900;margin-bottom:4px}
+.sig p{color:var(--dim);font-size:13px;line-height:1.7;margin:0}
+/* 补齐动作反馈：幅度全 ≤2px，不改任何字色、不加闪烁 */
+.env div,.legal,.step,.srcgroup,.group>h3,.kicker,.totop,.cm .go,.tl .d{transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
+.env div:hover{background:rgba(34,211,238,.045)}
+.legal:hover{box-shadow:0 8px 24px rgba(34,211,238,.08)}
+.step:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.35)}
+.srcgroup:hover{border-top-color:rgba(34,211,238,.4)}
+.group>h3:hover{transform:translateX(2px)}
+.kicker:hover{opacity:.82}
+.notice:hover .track{animation-play-state:paused}
+.totop:hover{transform:scale(1.08)}
+.fnav a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){.sig{flex-direction:column;gap:8px}}
+
+
+/* ===== v4：爱发电 / 支持我们（克制玻璃风 · 小字恒色 · 微动反馈） ===== */
+.afd{position:relative;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;
+ border:1px solid transparent;border-radius:26px;padding:32px 34px;
+ background:
+  linear-gradient(120deg,rgba(34,211,238,.07),rgba(124,92,255,.10),rgba(255,94,168,.07)) padding-box,
+  linear-gradient(120deg,var(--c),var(--p),var(--k),var(--g)) border-box;
+ box-shadow:0 20px 56px rgba(124,92,255,.18);
+ animation:rise .6s both;transition:transform .25s,box-shadow .25s}
+.afd::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+ background-image:linear-gradient(rgba(150,215,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(150,215,255,.05) 1px,transparent 1px);
+ background-size:30px 30px}
+.afd>*{position:relative}
+.afd:hover{transform:translateY(-2px);box-shadow:0 24px 64px rgba(124,92,255,.26)}
+.afd-l b{display:block;color:#fff;font-size:17px;font-weight:900;margin-bottom:8px}
+.afd-l p{color:var(--dim);font-size:13.5px;line-height:1.75;margin:0}
+.afd-u{display:block;margin-top:10px!important;font-size:12.5px!important;color:#9fb4d8!important;word-break:break-all}
+.afd-r{text-align:center}
+.afd-go{display:inline-flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;
+ font-weight:900;font-size:17px;color:#fff;padding:15px 30px;border-radius:16px;
+ background:linear-gradient(100deg,#ff5ea8,#ffb45e 52%,#7c5cff);
+ box-shadow:0 14px 36px rgba(255,94,168,.32);transition:.25s}
+.afd-go span{font-size:11.5px;font-weight:800;opacity:.88}
+.afd-go:hover{transform:translateY(-2px) scale(1.008);box-shadow:0 18px 44px rgba(255,94,168,.42)}
+.afd-note{color:var(--dim);font-size:12px;margin:11px 0 0}
+@media(max-width:760px){.afd{grid-template-columns:1fr;padding:26px 22px}.afd-r{text-align:left}}
+
 </style>
 </head>
 <body>
+<div class="progress"></div>
+<div class="notice"><div class="track">
+<span>✦ 内测 v0.1.0-beta.1 已发布</span><span>完全免费 · 无赞助门槛</span><span>官网 / 加速 / 夸克 · 链接永远指向最新版</span><span>反馈群 1121085653</span>
+<span>✦ 内测 v0.1.0-beta.1 已发布</span><span>完全免费 · 无赞助门槛</span><span>官网 / 加速 / 夸克 · 链接永远指向最新版</span><span>反馈群 1121085653</span>
+</div></div>
+
+<nav><div class="wrap">
+<div class="brand">
+<svg class="logo" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-label="Spawnpoint Launcher">
+<g stroke="#22d3ee" stroke-width="1.7"><path d="M6 15V9a3 3 0 0 1 3-3h6M33 6h6a3 3 0 0 1 3 3v6M42 33v6a3 3 0 0 1-3 3h-6M15 42H9a3 3 0 0 1-3-3v-6"/><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
+<g stroke="#ff5ea8" stroke-width="1.1" opacity=".55" transform="translate(1.5 1.5)"><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
+</svg>
+Spawnpoint Launcher</div>
+<a href="#feat">全部功能</a><a href="#check">模组体检</a><a href="#about">环境信息</a><a href="#dl">下载</a><a href="#team">开发团队</a><a href="#faq">常见问题</a><a href="#log">更新日志</a><a href="#community">反馈社区</a><a href="#support">支持我们</a><a href="#legal">法律声明</a>
+</div></nav>
+
 <div class="wrap">
-
-  <div class="top">
-    <div class="brand"><span class="avatar">S</span> Spawnpoint Launcher</div>
-    <span class="badge">内测 v0.1.0-beta.1 · Windows</span>
-  </div>
-
-  <div class="card hero">
-    <h1>装整合包老炸？<br>换个顺手的启动器 🟣</h1>
-    <p class="lead">实例和模组分开摆、整合包拖进来能认，花时间最多的是「已装模组体检」——启动即崩时扫一遍，缺哪个前置、哪个版本对不上、哪个 jar 重复或坏了，逐条点名，能就地修的直接修。</p>
-    <p style="margin-top:10px">几个人白天上班、晚上搓代码的野生小队。不是官方、不隶属 Mojang，也不跟谁比高低——PCL2、HMCL、官方启动器都挺好，我们只是多摆一个选项。<br><b style="color:var(--mint)">完全免费 · 无赞助门槛 · 不锁功能</b></p>
-
-    <a class="btn" id="dl-main" data-role="official"
-       href="https://ghfast.top/https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/download/v0.1.0-beta.1/SpawnpointLauncher-0.1.0-win64.zip">⬇ 官网下载 · 国内快线（推荐）</a>
-    <div class="size">约 30.9 MB · 32,351,878 字节 · 解压即用，自带运行时不用装 JDK</div>
-
-    <div class="alts">
-      <a class="alt" data-role="p1" href="https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/download/v0.1.0-beta.1/SpawnpointLauncher-0.1.0-win64.zip">备用 ① 官方原链</a>
-      <a class="alt" data-role="p2" href="https://gh-proxy.com/https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/download/v0.1.0-beta.1/SpawnpointLauncher-0.1.0-win64.zip">备用 ② gh-proxy</a>
-      <a class="alt" data-role="p3" href="https://ghproxy.net/https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/download/v0.1.0-beta.1/SpawnpointLauncher-0.1.0-win64.zip">备用 ③ ghproxy</a>
-      <a class="alt q" href="https://pan.quark.cn/s/eb6de8ac3e11" target="_blank" rel="noopener noreferrer">夸克备用 · 国内兜底</a>
-    </div>
-    <p class="hint">下载转圈 / 404 → 先 Ctrl+F5 强刷，或切上面任意一条备用。想再快一截，把链接复制进迅雷 / IDM / Motrix 多线程拉。夸克白屏/慢就复制到<b>夸克 App</b> 里打开；非会员限速属平台行为。</p>
-  </div>
-
-  <div class="warnbar">
-    ⚠️ 小团队暂时买不起代码签名。第一次开若弹「未知发布者」→ 点「更多信息 → 仍要运行」即可，不是病毒。
-  </div>
-
-  <div class="card">
-    <h2>三步上手</h2>
-    <div class="steps">
-      <div class="step"><b>① 下 zip</b><span>点上面主按钮，拿到约 30.9 MB 的完整包</span></div>
-      <div class="step"><b>② 解压到文件夹</b><span>别只把 exe 拖出来，整个文件夹一起留着</span></div>
-      <div class="step"><b>③ 双击就开</b><span>自带运行时，不用另装 JDK；要快捷方式就右键「发送到 → 桌面快捷方式」</span></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>功能一览</h2>
-    <div class="grid9">
-      <div class="f"><b>① 主界面</b><span>彩色玻璃卡片式布局，一眼看清在哪个实例</span></div>
-      <div class="f"><b>② 多实例分开管</b><span>几个游戏实例各自独立配置，互不串模组</span></div>
-      <div class="f"><b>③ 模组归类启停</b><span>按实例归类，一键开关，不用来回挪 jar</span></div>
-      <div class="f"><b>④ 整合包直导</b><span>拖进来就认，自动展开到对应实例</span></div>
-      <div class="f hot"><b>⑤ 已装模组体检</b><span>缺前置 / 版本不对 / jar 重复或损坏，逐条点名，能就地修的直接修</span></div>
-      <div class="f"><b>⑥ 自带运行时</b><span>解压双击就开，不用装 JDK</span></div>
-      <div class="f"><b>⑦ 截图皮肤收纳</b><span>截图、皮肤统一收在一处，不散落</span></div>
-      <div class="f"><b>⑧ 检查更新</b><span>已是最新版本就不弹卡片，有新版才提示</span></div>
-      <div class="f"><b>⑨ 下载兜底 + 日志</b><span>多线路备用，出错甩 <code>logs/启动兜底.txt</code></span></div>
-    </div>
-    <p style="margin-top:12px;font-size:12.8px">以上为功能示意说明，具体以实际界面为准。不敢说包治百病，但至少不用对着 mods 文件夹一个个数。</p>
-  </div>
-
-  <div class="card faq">
-    <h2>FAQ · 卡了先看这</h2>
-    <details><summary>下载转圈 / 404 / Not Found</summary><p>先 <b>Ctrl+F5</b> 强刷本页再点主按钮；还不行切上面任意一条备用，或把链接丢进迅雷 / IDM / Motrix。几条线路全转圈也别慌，等一两分钟再试，或群里喊一声。</p></details>
-    <details><summary>弹「未知发布者 / Windows 已保护你的电脑」</summary><p>点「更多信息 → 仍要运行」。没买代码签名的小团队都这样，不是病毒，不上传任何账号信息。</p></details>
-    <details><summary>把 exe 单独拖到桌面后报错</summary><p>exe 得跟它旁边那些文件待在同一个文件夹里。回到完整文件夹，右键 exe →「发送到 → 桌面快捷方式」，别拖本体。</p></details>
-    <details><summary>模组没显示 / 进成原版 / 启动即崩</summary><p>先跑一次「已装模组体检」；还不行把 <code>logs/启动兜底.txt</code> 丢群里，我陪你逐行看，不甩锅。</p></details>
-  </div>
-
-  <div class="card afd">
-    <div>
-      <h2 style="margin-bottom:6px">自愿支持</h2>
-      <p>爱发电创作者认证已下来，主页能搜到了。<br><b style="color:var(--txt)">不点任何支持入口也能用全部功能</b>，这里只是自愿蹲后续开发的入口，别有压力 🙏</p>
-    </div>
-    <a href="https://afdian.com/a/CraftBoot" target="_blank" rel="noopener noreferrer">爱发电搜 CraftBoot ↗</a>
-  </div>
-
-  <div class="card">
-    <h2>谢谢赞助者 🟣</h2>
-    <div class="sp-row">
-      <span class="avatar">X</span>
-      <div>
-        <div class="sp-name">X</div>
-        <p style="font-size:12.8px">非常感谢。暂时只有这一位，先认真记在这儿。</p>
-      </div>
-    </div>
-    <p style="font-size:12.8px">不设档位、不锁功能、不搞专属群，不点支持也能用全部东西。以后若还有人愿意支持，名字会按先后顺序添在下面。</p>
-  </div>
-
-  <footer>
-    反馈 / 吐槽 / 建议都欢迎 · 群 <b style="color:var(--mint)">1121085653</b><br>
-    不卖课 · 不拉踩 · 不搞正版离线鄙视链 · MC 玩家随便聊<br>
-    <a href="https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io" target="_blank" rel="noopener noreferrer">GitHub 仓库</a> ·
-    <a href="https://spawnpoint-launcher.github.io/version.json" target="_blank" rel="noopener noreferrer">更新清单</a><br>
-    Spawnpoint Launcher · 野生小队 🟣
-  </footer>
-
+<div class="hero" id="home">
+<div>
+<svg class="hero-logo" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<g stroke="#22d3ee" stroke-width="1.5"><path d="M6 15V9a3 3 0 0 1 3-3h6M33 6h6a3 3 0 0 1 3 3v6M42 33v6a3 3 0 0 1-3 3h-6M15 42H9a3 3 0 0 1-3-3v-6"/><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
+<g stroke="#ff5ea8" stroke-width="1" opacity=".55" transform="translate(1.6 1.6)"><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
+</svg>
+<div class="en">SPAWNPOINT LAUNCHER</div>
+<h1>Spawnpoint<br>Launcher</h1>
+<p>给 Minecraft 玩家做的桌面客户端。界面好看，实例和模组摆得清清楚楚，还自带一套「已装模组体检」——装崩了不用自己翻文件夹，扫一遍就知道哪儿出问题。完全免费，没有赞助门槛。</p>
+<div class="badges">
+<span class="badge hot">完全免费 · 无赞助门槛</span>
+<span class="badge b2">内测 v0.1.0-beta.1</span>
+<span class="badge b3">Pre-release · Windows 64 位</span>
+<span class="badge">免装 JDK</span>
+</div>
+<div class="btns"><a class="btn main" href="#dl">⬇ 下载 Windows 版</a><a class="btn ghost" href="#feat">先看全部功能 →</a></div>
+</div>
+<div class="mock">
+<div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+<div class="row">
+<svg class="mlogo" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<g stroke="#22d3ee" stroke-width="1.9"><path d="M6 15V9a3 3 0 0 1 3-3h6M33 6h6a3 3 0 0 1 3 3v6M42 33v6a3 3 0 0 1-3 3h-6M15 42H9a3 3 0 0 1-3-3v-6"/><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
+<g stroke="#ff5ea8" stroke-width="1.2" opacity=".55" transform="translate(1.4 1.4)"><path d="M30.5 17.2c-2-2.3-4.9-3.5-8.2-3.5-4 0-6.7 1.9-6.7 4.8 0 3 2.7 4.1 6.7 5.1 4.2 1 6.8 2.3 6.8 5.2 0 3.1-2.9 5.3-7.2 5.3-3.4 0-6.4-1.2-8.3-3.5"/></g>
+</svg>
+<div>Spawnpoint Launcher<br><small style="color:#c4cbe2">实例 · 1.21.1</small></div><span class="pill">就绪</span></div>
+<div class="row"><span>🎨</span><div>彩色玻璃界面 / 动态壁纸</div></div>
+<div class="row"><span>🧩</span><div>已装模组体检</div><span class="pill">通过</span></div>
+<div class="row"><span>🔄</span><div>更新推送</div><span class="pill">最新</span></div>
+<div class="row"><span>📸</span><div>截图中心 / 皮肤选择器</div></div>
+</div>
 </div>
 
+<div class="stats">
+<div class="stat" style="--s1:#22d3ee;--s2:#7c5cff"><b>9</b><span>位开发者</span></div>
+<div class="stat" style="--s1:#ff5ea8;--s2:#ffb45e"><b>5</b><span>大功能模块</span></div>
+<div class="stat" style="--s1:#4ade80;--s2:#22d3ee"><b>20+</b><span>项可见功能</span></div>
+<div class="stat" style="--s1:#ffb45e;--s2:#ff5ea8"><b>0</b><span>元 · 无门槛</span></div>
+<div class="stat" style="--s1:#a78bfa;--s2:#38bdf8"><b>5</b><span>条下载线路</span></div>
+</div>
+
+<section id="feat">
+<div class="kicker">ALL FEATURES / 全部功能</div><h2>里面到底有什么</h2>
+<p class="lead">按客户端里能点到的模块一组一组列全，不藏功能、不写空话。点小标签可以直接跳到某一块。</p>
+<div class="toc">
+<a href="#g1">① 界面与个性化</a><a href="#g2">② 实例与版本</a><a href="#g3">③ 模组体检</a><a href="#g4">④ 更新与维护</a><a href="#g5">⑤ 开箱即用</a><a href="#about">关于 · 环境信息</a><a href="#legal">法律声明</a>
+</div>
+
+<div class="group" id="g1"><h3>① 界面与个性化</h3><div class="grid">
+<div class="card" style="--a:#7c5cff"><div class="ico">🪟</div><h4>彩色玻璃界面</h4><p>半透明卡片配流光层次，信息分层清楚，看久了不累眼。</p></div>
+<div class="card" style="--a:#22d3ee"><div class="ico">🌌</div><h4>动态 / 静态壁纸</h4><p>背景随时换，动态和静态两种都支持，想安静就切静态。</p></div>
+<div class="card" style="--a:#4ade80"><div class="ico">🧍</div><h4>皮肤选择器</h4><p>皮肤切换和预览收在一处，点一下就换，不用进文件夹找图。</p></div>
+<div class="card" style="--a:#a78bfa"><div class="ico">📸</div><h4>截图中心</h4><p>游戏截图统一归档、集中翻看，比一层层点进目录快得多。</p></div>
+</div></div>
+
+<div class="group" id="g2"><h3>② 实例与版本</h3><div class="grid">
+<div class="card" style="--a:#ff5ea8"><div class="ico">📦</div><h4>实例管理</h4><p>多套游戏实例分开摆，版本、模组、配置互不干扰，想玩哪套点哪套。</p></div>
+<div class="card" style="--a:#ffb45e"><div class="ico">🔎</div><h4>发现模组</h4><p>在客户端里直接逛、直接装，少开一堆网页和下载页。</p></div>
+<div class="card" style="--a:#38bdf8"><div class="ico">📚</div><h4>版本分类浏览</h4><p>正式版、预览版（快照）、远古版、愚人节版分组列，找老版本不用翻半天。</p></div>
+<div class="card" style="--a:#fb7185"><div class="ico">📴</div><h4>离线清单兜底</h4><p>网络没拉到在线版本表时，自动用本地清单，照样能选版本、能开。</p></div>
+</div></div>
+
+<div class="group" id="g3"><h3>③ 模组体检（独有能力）</h3><div class="grid">
+<div class="card" style="--a:#7c5cff"><div class="ico">🧩</div><h4>整包 jar 扫描</h4><p>把已装模组一次性扫完，不用手动对着 mods 文件夹一个个查。</p></div>
+<div class="card" style="--a:#22d3ee"><div class="ico">🧾</div><h4>分级报告</h4><p>按严重程度标红标黄，哪条致命、哪条只是提醒，一眼分得清。</p></div>
+<div class="card" style="--a:#4ade80"><div class="ico">🛠️</div><h4>一键就地修复</h4><p>能自动处理的直接在原目录修好，不用来回搬文件、重装整合包。</p></div>
+<div class="card" style="--a:#ff5ea8"><div class="ico">🔍</div><h4>问题逐项定位</h4><p>前置缺失、版本不符、显式互斥、加载器 / MC / Java / 端位错配、重复与损坏 jar，逐条点名。</p></div>
+</div></div>
+
+<div class="group" id="g4"><h3>④ 更新与维护</h3><div class="grid">
+<div class="card" style="--a:#38bdf8"><div class="ico">🔄</div><h4>内置更新推送</h4><p>仓库一推新版，客户端自己弹提示，不用到处找新链接。</p></div>
+<div class="card" style="--a:#a78bfa"><div class="ico">✅</div><h4>更新 / 跳过 自选</h4><p>弹出来后更不更由你定，点跳过就先不打扰，不强制升级。</p></div>
+<div class="card" style="--a:#fb7185"><div class="ico">🧹</div><h4>清除跳过记录</h4><p>之前点过「跳过」的版本，想重新看提示，一键清掉记录就回来。</p></div>
+<div class="card" style="--a:#ffb45e"><div class="ico">ℹ️</div><h4>关于页环境信息</h4><p>虚拟机、JVM 位数、Java 目录、JavaFX 版本全都列出来，排错时不用自己猜。</p></div>
+</div></div>
+
+<div class="group" id="g5"><h3>⑤ 开箱即用</h3><div class="grid">
+<div class="card" style="--a:#4ade80"><div class="ico">📥</div><h4>免安装</h4><p>不用走安装向导、不写注册表，解压完就是一个完整文件夹。</p></div>
+<div class="card" style="--a:#22d3ee"><div class="ico">☕</div><h4>不用装 JDK</h4><p>包里自带运行时，不用配 Java、不用改环境变量。</p></div>
+<div class="card" style="--a:#7c5cff"><div class="ico">🖱️</div><h4>双击就开</h4><p>解压后双击 <code>SpawnpointLauncher.exe</code>，没有多余步骤。</p></div>
+<div class="card" style="--a:#ff5ea8"><div class="ico">💬</div><h4>反馈群</h4><p>问题、建议、想一起做都在 <b style="color:#fff">1121085653</b>，有人看。</p></div>
+</div></div>
+</section>
+
+<section id="check">
+<div class="feature">
+<div class="kicker">SPOTLIGHT / 为什么值得单独说</div><h2>已装模组体检</h2>
+<p class="lead">整合包最怕「启动即崩」，而崩的原因往往就藏在 mods 文件夹里。它把整包扫一遍，按严重程度出报告，能修的直接就地修好。下面这些情况全在检查范围内：</p>
+<div class="chips">
+<span class="chip">前置缺失</span><span class="chip">版本不符</span><span class="chip">显式互斥</span>
+<span class="chip">加载器错配</span><span class="chip">MC 版本错配</span><span class="chip">Java 版本错配</span>
+<span class="chip">端位错配（客户端 / 服务端）</span><span class="chip">重复 jar</span><span class="chip">损坏 jar</span>
+<span class="chip">分级报告</span><span class="chip">一键就地修复</span>
+</div>
+<p style="color:var(--dim);font-size:13.5px;margin:0">不用背哪两个模组不能一起装，也不用为了一个缺失前置把整包翻一遍——扫完直接告诉你哪里红、哪里黄、哪些能一键处理。</p>
+</div>
+</section>
+
+<section id="about">
+<div class="kicker">ABOUT / 关于页</div><h2>运行环境，一眼看清</h2>
+<p class="lead">客户端「关于」页里直接列出的环境信息，排错、报 bug 时照着念就行。</p>
+<div class="env">
+<div><span>虚拟机</span><span>OpenJDK 64-Bit Server VM</span></div>
+<div><span>JVM 位数</span><span>64 位</span></div>
+<div><span>Java 目录</span><span>随包自带运行时（解压目录内）</span></div>
+<div><span>JavaFX</span><span>21.0.6</span></div>
+<div><span>当前版本</span><span>v0.1.0-beta.1 · Pre-release</span></div>
+<div><span>开发团队</span><span>9 位，排名不分先后</span></div>
+<div><span>法律声明</span><span>见本页「法律声明」一节</span></div>
+</div>
+</section>
+
+<section id="dl">
+<div class="dl">
+<div class="kicker">DOWNLOAD / 下载</div><h2>选一条线路，拿走就开</h2>
+<p class="lead" style="margin-inline:auto">内测版 · 约 31 MB · 自带运行时，免安装、不用装 JDK。A 组链接永远指向最新一次发版，发新版只换包、网页不用跟着改；夸克线路跳转网盘页面转存后下。</p>
+
+<div class="sig">
+<span class="e">🔒</span>
+<div>
+<b>关于「未知发布者」的说明</b>
+<p>我们是几个人凑的小团队，暂时买不起 Windows 代码签名证书，所以内测版没有数字签名。第一次打开若弹「未知发布者」或「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」即可，不是病毒，FAQ 里也写了同一件事。等以后有能力了会补上签名，先给各位添麻烦了。</p>
+</div>
+</div>
+
+<div class="srcgroup">
+<div class="st">A · 官网 / 加速线路（点了直接出下载条 · 自动跟随最新版）</div>
+<div class="sd">主按钮走 GitHub 官方最新版直链，自动跟随最新发布；三条加速线路在页面打开时向 GitHub 问一次最新版本号再拼链接，问不到就回退到已验证能下的当前版。哪条转圈换下一条，包名都是 SpawnpointLauncher-0.1.0-win64.zip。</div>
+<a class="btn main" data-dl="https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/latest/download/SpawnpointLauncher-0.1.0-win64.zip" href="https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/latest/download/SpawnpointLauncher-0.1.0-win64.zip" download>⬇ 官网下载 · 官方原链（推荐）</a>
+<br>
+<a class="btn ghost subbtn" data-dl="https://ghfast.top/https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/download/__TAG__/SpawnpointLauncher-0.1.0-win64.zip" href="https://ghfast.top/https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/download/v0.1.0-beta.1/SpawnpointLauncher-0.1.0-win64.zip" download>线路 ① 加速</a>
+<a class="btn ghost subbtn" data-dl="https://gh-proxy.com/https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/download/__TAG__/SpawnpointLauncher-0.1.0-win64.zip" href="https://gh-proxy.com/https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/download/v0.1.0-beta.1/SpawnpointLauncher-0.1.0-win64.zip" download>线路 ② 加速</a>
+<a class="btn ghost subbtn" data-dl="https://ghproxy.net/https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/download/__TAG__/SpawnpointLauncher-0.1.0-win64.zip" href="https://ghproxy.net/https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/download/v0.1.0-beta.1/SpawnpointLauncher-0.1.0-win64.zip" download>线路 ③ 加速</a>
+<a class="btn ghost subbtn" href="https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases">都不行？去全部发行页 →</a>
+</div>
+
+<div class="srcgroup">
+<div class="st">B · 夸克网盘（点击跳转网盘页面，转存后下载）</div>
+<div class="sd">网盘备用线路只保留夸克一条，无需提取码；GitHub 走不通时用它。</div>
+<div class="srcs solo">
+<a class="src" style="--n1:#a855f7;--n2:#ec4899" href="https://pan.quark.cn/s/eb6de8ac3e11" target="_blank" rel="noopener">🟣 夸克网盘<span>点击跳转 · 转存后下载 · 无需提取码</span></a>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="fileinfo">
+<div class="kicker">FILE INFO / 下载前看一眼</div><h2>这个文件是什么</h2>
+<p class="lead">官网与夸克网盘里躺的是同一个包，信息如下，别点错发行页里那两个「源代码」。</p>
+<div class="infos">
+<div class="info" style="--a:#22d3ee"><span class="e">📦</span><b>SpawnpointLauncher-0.1.0-win64.zip</b><span>唯一要下的文件名</span></div>
+<div class="info" style="--a:#7c5cff"><span class="e">💾</span><b>约 31 MB</b><span>内测首版体积</span></div>
+<div class="info" style="--a:#ff5ea8"><span class="e">🖥️</span><b>Windows 64 位</b><span>解压即用，免安装</span></div>
+<div class="info" style="--a:#4ade80"><span class="e">☕</span><b>自带运行时</b><span>不用装 JDK、不改环境变量</span></div>
+</div>
+</section>
+
+<section id="log">
+<div class="kicker">CHANGELOG / 更新日志</div><h2>官网与版本都动了啥</h2>
+<p class="lead">只记真实发生过的改动；客户端功能一律以「全部功能」一节为准。</p>
+<div class="timeline">
+<div class="tl"><div class="d">2026 · 11 · 首版</div><b>v0.1.0-beta.1 内测发布</b><p>已装模组体检、实例与版本管理、更新 / 跳过、清除跳过记录、关于页环境信息随包提供。</p></div>
+<div class="tl"><div class="d">2026 · 12 · 官网</div><b>下载链接改为「永久最新版」</b><p>A 组四条全部换成 GitHub latest 永久链，以后发新版只换包、网页不用再改；网盘备用线路收敛为夸克一条。</p></div>
+<div class="tl"><div class="d">2026 · 11 · 官网</div><b>彩色主题官网上线</b><p>接入 A 组加速线路与网盘备用线路，多条线路任选，下载不再只靠一条链。</p></div>
+<div class="tl"><div class="d">2026 · 11 · 推送</div><b>更新清单 version.json 接入</b><p>启动器「检查更新」链路打通；以后发新版只需改版本号并上传新包。</p></div>
+</div>
+</section>
+
+<section id="team">
+<div class="kicker">DEVELOPMENT TEAM / 开发团队</div><h2>开发团队</h2>
+<p class="lead">以下 9 位均为 Spawnpoint Launcher 的开发者，排名不分先后。</p>
+<div class="team">
+<div class="dev" style="--a:#7c5cff;--b:#22d3ee;--c:#a78bfa"><div class="av av1" data-fallback="深"></div><div><div class="no">01</div><div class="nm">深林</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#ff5ea8;--b:#ffb45e;--c:#fb7185"><div class="av av2" data-fallback="灰"></div><div><div class="no">02</div><div class="nm">灰煜</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#4ade80;--b:#22d3ee;--c:#38bdf8"><div class="av av3" data-fallback="方"></div><div><div class="no">03</div><div class="nm">方块匠</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#38bdf8;--b:#7c5cff;--c:#818cf8"><div class="av av4" data-fallback="像"></div><div><div class="no">04</div><div class="nm">像素手</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#fb7185;--b:#a78bfa;--c:#f472b6"><div class="av av5" data-fallback="N"></div><div><div class="no">05</div><div class="nm">Nexa</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#ffb45e;--b:#ff5ea8;--c:#fbbf24"><div class="av av6" data-fallback="K"></div><div><div class="no">06</div><div class="nm">Kairo</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#22d3ee;--b:#4ade80;--c:#67e8f9"><div class="av av7" data-fallback="L"></div><div><div class="no">07</div><div class="nm">Lumen</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#a78bfa;--b:#38bdf8;--c:#c084fc"><div class="av av8" data-fallback="B"></div><div><div class="no">08</div><div class="nm">ByteCraft</div></div><span class="rl">开发者</span></div>
+<div class="dev" style="--a:#f472b6;--b:#fbbf24;--c:#ff5ea8"><div class="av av9" data-fallback="NM"></div><div><div class="no">09</div><div class="nm">NexMineLumina</div></div><span class="rl">开发者</span></div>
+</div>
+</section>
+
+<section>
+<div class="kicker">GET STARTED / 三步上手</div><h2>从下载到进游戏</h2>
+<div class="steps">
+<div class="step"><h3>选线路下 zip</h3><p>官网直链或夸克网盘任选一条，约 31 MB；官网链接会自动跟随最新版，取不到时回退到当前已验证版。</p></div>
+<div class="step"><h3>完整解压</h3><p>解压出 SpawnpointLauncher 文件夹，别拆散里面的文件。</p></div>
+<div class="step"><h3>双击 exe</h3><p>自带运行时，不装 JDK、不改环境变量，直接开。</p></div>
+</div>
+</section>
+
+<section id="community">
+<div class="kicker">COMMUNITY / 反馈与社区</div><h2>有问题，找得到人</h2>
+<p class="lead">内测期所有反馈都收在 QQ 群 1121085653，三条路都通到同一个地方。</p>
+<div class="comm">
+<div class="cm" style="--a:#22d3ee;--b:#7c5cff"><span class="e">🐛</span><b>问题反馈</b><span>启动报错、体检结果看不懂，丢群里有人看</span><span class="go">群 1121085653</span></div>
+<div class="cm" style="--a:#ff5ea8;--b:#ffb45e"><span class="e">💡</span><b>功能建议</b><span>想加什么、想改什么，直接说，不设门槛</span><span class="go">群 1121085653</span></div>
+<div class="cm" style="--a:#4ade80;--b:#38bdf8"><span class="e">🤝</span><b>想一起做</b><span>开发、美术、文案都欢迎，排名不分先后</span><span class="go">群 1121085653</span></div>
+</div>
+</section>
+
+<section id="support">
+<div class="kicker">SUPPORT / 支持我们</div><h2>想支持一下，也行</h2>
+<p class="lead">软件完全免费、没有赞助门槛、不锁任何功能。爱发电只是自愿支持入口，不投也照样下载、照样用。</p>
+<div class="afd">
+<div class="afd-l">
+<b>爱发电主页已上线</b>
+<p>我们是几个人凑的小团队，暂时买不起 Windows 代码签名证书。如果觉得这个启动器有用，可以在爱发电随手支持一下；所有功能依旧对所有人免费开放，赞助不解锁任何东西、也不影响下载。</p>
+<p class="afd-u">主页：https://afdian.com/a/CraftBoot</p>
+</div>
+<div class="afd-r">
+<a class="afd-go" href="https://afdian.com/a/CraftBoot" target="_blank" rel="noopener">💛 去爱发电看看<span>afdian.com/a/CraftBoot</span></a>
+<p class="afd-note">自愿 · 无门槛 · 不锁功能</p>
+</div>
+</div>
+</section>
+
+<section id="faq">
+<div class="kicker">FAQ / 常见问题</div><h2>先把话说明白</h2>
+<div class="faq"><b>要装 Java 吗？</b><p>不用。包里自带运行时，解压即用，也不用配环境变量。</p></div>
+<div class="faq"><b>Windows 提示「未知发布者」？</b><p>内测版没做代码签名。点「更多信息 → 仍要运行」即可，不是病毒。</p></div>
+<div class="faq"><b>把 exe 单独拖到桌面，打开报错？</b><p>exe 要跟同目录的运行文件待在一起。删掉那个单独副本，从完整文件夹里右键「发送到 → 桌面快捷方式」就行。</p></div>
+<div class="faq"><b>官网线路转圈或显示 Not Found？</b><p>已改成具体版本号的直链，不再走 latest 跳转。先点「官方原链（推荐）」，不行换 ① / ② / ③ 加速，再不行直接用夸克网盘，它不依赖 GitHub 下载域名。</p></div>
+<div class="faq"><b>版本页显示「离线清单」，预览版 / 远古版不见了？</b><p>那是当时没拉到在线版本表，自动退回了本地清单，不是功能被删。网络恢复后重开一次，分类就全回来。</p></div>
+<div class="faq"><b>点「检查更新」显示无更新？</b><p>说明当前已是最新，或更新清单暂时没拉到，重开一次就好，不影响玩。</p></div>
+<div class="faq"><b>收费吗？有赞助门槛吗？</b><p>完全免费，没有赞助墙、没有功能锁，谁都能直接下。</p></div>
+<div class="faq"><b>发行页里那两个「源代码」是什么？</b><p>GitHub 自动附的代码压缩包，给看代码用的，不是程序。要玩就点 win64 的 zip。</p></div>
+</section>
+
+<section id="legal">
+<div class="kicker">LEGAL NOTICE / 法律声明</div><h2>著作权与许可</h2>
+<div class="legal">
+<h3>著作权人</h3>
+<p><strong>深林、灰煜、方块匠、像素手、Nexa、Kairo、Lumen、ByteCraft、NexMineLumina</strong>。以上 9 位均为 Spawnpoint Launcher 的开发者，排名不分先后。</p>
+<h3>许可范围</h3>
+<ul>
+<li>本软件仅授予<strong>最终用户个人、非商业、免费使用</strong>之授权。</li>
+<li>本软件免费提供，不设赞助门槛、不锁功能。</li>
+<li><strong>完整许可条款以客户端内「关于 · 法律声明」为准</strong>，本页为摘要；两处表述不一致时，以客户端内文本为准。</li>
+</ul>
+<h3>商标与归属</h3>
+<p>Minecraft 为 Mojang / Microsoft 相关商标。<strong>Spawnpoint Launcher 与其无隶属关系</strong>，也不是其官方产品。客户端内涉及的游戏版本、模组名称归各自权利人所有。</p>
+<h3>内测版说明</h3>
+<p>当前为 <strong>v0.1.0-beta.1（Pre-release）</strong> 内测版本，暂未做代码签名，Windows 可能提示「未知发布者」。功能与界面仍会调整，请以实际下载到的版本为准。</p>
+<h3>反馈与联系</h3>
+<p>问题、建议、著作权相关事宜，可在反馈群 <strong>1121085653</strong> 中提出。</p>
+</div>
+</section>
+
+<style>
+/* 赞助者头像：沿用开发者 .av 圆框 / 渐变环 / bloom 动画，换成 X 的真实头像（已内嵌，不依赖外链） */
+.av.sp-av::after{background-image:url("data:image/webp;base64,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");background-size:cover;background-position:center}
+.sp-av::before{font-size:26px}
+.sp-block{max-width:1180px;margin:0 auto 0;padding:0 24px}
+</style>
+<section id="sponsors">
+<div class="sp-block">
+  <div class="kicker">Thanks</div>
+  <h2>谢谢赞助者 🟣</h2>
+  <p class="lead">非常感谢。暂时只有这一位，先认真记在这儿。</p>
+  <div class="dev" style="--a:#7c5cff;--b:#22d3ee;--c:#ff5ea8">
+    <div class="av sp-av" data-fallback="X"></div>
+    <div>
+      <div class="no">SPONSOR 01</div>
+      <div class="nm">X</div>
+    </div>
+    <span class="rl">首位赞助者</span>
+  </div>
+  <p class="lead" style="margin-top:18px;font-size:13.5px">不设档位、不锁功能、不搞专属群，不点支持也能用全部东西。以后若还有人愿意支持，名字按先后顺序添在下面。</p>
+</div>
+</section>
+
+<footer>
+<div class="fnav">
+<div><b>产品</b><a href="#feat">全部功能</a><a href="#check">模组体检</a><a href="#about">环境信息</a></div>
+<div><b>获取</b><a href="#dl">下载</a><a href="#fileinfo">文件信息</a><a href="#log">更新日志</a></div>
+<div><b>参与</b><a href="#team">开发团队</a><a href="#community">反馈社区</a><a href="https://afdian.com/a/CraftBoot" target="_blank" rel="noopener">爱发电</a><a href="#faq">常见问题</a></div>
+<div><b>条款</b><a href="#legal">法律声明</a><a href="#home">回到顶部</a></div>
+</div>
+<div class="fbar"><span>© Spawnpoint Launcher</span><span>免费 · 无赞助门槛 · 反馈群 1121085653</span></div>
+</footer>
+</div>
+<a class="totop" href="#home" aria-label="回到顶部">↑</a>
 <script>
 (function(){
-  var OWNER = "spawnpoint-launcher";
-  var REPO  = "spawnpoint-launcher.github.io";
-  var FALLBACK_TAG = "v0.1.0-beta.1";
-  var FILE  = "SpawnpointLauncher-0.1.0-win64.zip";
-  var PROXIES = [
-    "https://ghfast.top/https://github.com/",
-    "https://gh-proxy.com/https://github.com/",
-    "https://ghproxy.net/https://github.com/"
-  ];
-
+  var REPO='spawnpoint-launcher/spawnpoint-launcher.github.io',
+      FILE='SpawnpointLauncher-0.1.0-win64.zip',
+      FALLBACK='v0.1.0-beta.1';
   function apply(tag){
-    var tail = OWNER + "/" + REPO + "/releases/download/" + tag + "/" + FILE;
-    var main = document.querySelector('[data-role="official"]');
-    if(main) main.href = PROXIES[0] + tail;
-    var alts = [
-      "https://github.com/" + tail,
-      PROXIES[1] + tail,
-      PROXIES[2] + tail
-    ];
-    ["p1","p2","p3"].forEach(function(role,i){
-      var a = document.querySelector('[data-role="'+role+'"]');
-      if(a && alts[i]) a.href = alts[i];
+    document.querySelectorAll('a[data-dl]').forEach(function(a){
+      a.href=a.getAttribute('data-dl').replace('__TAG__',encodeURIComponent(tag));
     });
   }
-
-  apply(FALLBACK_TAG);
-
+  apply(FALLBACK);
   try{
-    var ctrl = new AbortController();
-    var timer = setTimeout(function(){ ctrl.abort(); }, 3500);
-    fetch("https://api.github.com/repos/" + OWNER + "/" + REPO + "/releases?per_page=5",
-          {signal: ctrl.signal, headers: {"Accept":"application/vnd.github+json"}})
-      .then(function(r){ return r.ok ? r.json() : null; })
+    fetch('https://api.github.com/repos/'+REPO+'/releases?per_page=10',{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():Promise.reject(new Error('api'));})
       .then(function(list){
-        clearTimeout(timer);
-        if(!list || !list.length) return;
-        for(var i=0;i<list.length;i++){
-          if(!list[i].draft && list[i].tag_name){
-            apply(list[i].tag_name);
-            return;
-          }
-        }
-      })
-      .catch(function(){ clearTimeout(timer); });
+        if(!list||!list.length) return;
+        var hit=list.find(function(x){
+          return (x.assets||[]).some(function(y){return y.name===FILE;});
+        })||list[0];
+        if(hit&&hit.tag_name) apply(hit.tag_name);
+      })['catch'](function(){});
   }catch(e){}
 })();
 </script>
