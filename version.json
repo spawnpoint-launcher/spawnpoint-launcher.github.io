@@ -1,7 +1,12 @@
 {
   "version": "0.1.0-beta.1",
   "channel": "stable",
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "notice": "",
-  "changelog": []
+  "changelog": [],
+  "package": {
+    "sha256": "ec0539d77bb2087f205d4a8e6918783ef192b802344a451283d42cc227f77755",
+    "size": 32351878,
+    "url": "https://github.com/spawnpoint-launcher/spawnpoint-launcher.github.io/releases/download/v0.1.0-beta.1/SpawnpointLauncher-0.1.0-win64.zip"
+  }
 }
